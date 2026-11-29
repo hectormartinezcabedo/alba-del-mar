@@ -661,6 +661,66 @@ html.cookie-soft .cookie{top:auto;bottom:16px!important;transform:translate(-50%
 .topbars{background:transparent!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
 .topbars .announce{background:rgba(239,236,230,.8)!important}
 .topbars header,body.over .topbars header,body.over.scrolled .topbars header{background:rgba(250,249,246,.8)!important}
+
+/* servicios con fotos */
+.svc-photos .svc{cursor:pointer;display:block}
+.svc-photos .box{aspect-ratio:4/5;background:#0d2433!important;margin-bottom:18px}
+.svc-photos .box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.svc-photos .box.ph-sand{background:var(--sand)!important}.svc-photos .box.ph-sky{background:#dcecf1!important}
+.svc-photos .box img.cut{object-fit:contain;padding:12%;mix-blend-mode:multiply}
+.svc-photos .box.ph-sand,.svc-photos .box.ph-sky{isolation:isolate}
+.svc-photos .svc:hover .box img{transform:scale(1.06)}
+.svc-photos .link{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--primary);border-bottom:1px solid currentColor;padding-bottom:2px}
+@media (max-width:900px){.services.svc-photos{grid-template-columns:1fr 1fr;gap:14px}}
+/* banda de newsletter */
+.news-band{background:var(--primary);color:#fff;text-align:center;padding:70px 24px}
+.news-band .in{max-width:640px;margin:0 auto}
+.news-band h2{font-family:var(--sans,inherit);font-size:13px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#fff}
+.news-band p{color:#cfe0ea;margin:10px 0 26px;font-size:14px}
+.news-band form{display:flex;gap:14px;align-items:flex-end}
+.news-band input{flex:1;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.7);color:#fff;padding:12px 2px;font-size:15px;outline:none;border-radius:0}
+.news-band input::placeholder{color:rgba(255,255,255,.75)}
+.news-band input:focus{border-bottom-color:#fff}
+.news-band form button{border:1px solid #fff;color:#fff;background:none;height:44px;padding:0 26px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;transition:background .3s,color .3s}
+.news-band form button:hover{background:#fff;color:var(--primary)}
+.news-band small{display:block;margin-top:16px;font-size:11.5px;color:#b9cfdc}.news-band small a{text-decoration:underline}
+.news-band .ok{min-height:20px;margin-top:10px;color:var(--secondary);font-size:13px}
+@media (max-width:640px){.news-band{padding:54px 20px}.news-band form{flex-direction:column;align-items:stretch}.news-band form button{width:100%}}
+/* pie completo */
+footer{background:#0f3047!important}
+.fgrid{grid-template-columns:1.5fr 1fr 1fr 1fr 1fr!important;max-width:1240px}
+.flink{font-size:13px;color:inherit;padding:0;text-align:left}.flink:hover{color:var(--secondary)}
+.fbar{max-width:1240px;margin:40px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.fsoc{display:flex;align-items:center;gap:6px}.fsoc span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#fff;margin-right:8px}
+.soc{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:#fff;transition:background .3s}
+.soc:hover{background:rgba(255,255,255,.12)}
+.soc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.fpay{display:flex;gap:8px;flex-wrap:wrap}
+.pay{height:30px;min-width:50px;padding:0 10px;border-radius:5px;background:#fff;color:#1a1f71;display:inline-grid;place-items:center;font:italic 800 13px/1 Arial,sans-serif;letter-spacing:.02em}
+.pay b{color:#003087;font-weight:800}.pay:nth-child(3){color:#009cde;grid-auto-flow:column}
+.pay:nth-child(4){color:#05c3de;font-style:normal;font-weight:700;text-transform:lowercase}
+.pay.mc{grid-auto-flow:column;gap:0}.pay.mc i{width:16px;height:16px;border-radius:50%;background:#eb001b;display:block}.pay.mc i+i{background:#f79e1b;margin-left:-6px;mix-blend-mode:multiply}
+.fpay.big{margin:6px 0 14px}.fpay.big .pay{border:1px solid var(--line);height:36px}
+.copy{max-width:1240px;margin-top:20px!important;border-top:0!important;padding-top:0!important}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr!important}.fbrand{grid-column:1/-1}}
+@media (max-width:640px){.fbar{flex-direction:column;align-items:flex-start}}
+/* volver arriba */
+.totop{position:fixed;right:20px;bottom:24px;z-index:34;width:46px;height:46px;border-radius:50%;background:var(--paper);color:var(--primary);border:1px solid var(--line);box-shadow:0 8px 24px rgba(13,36,51,.18);display:grid;place-items:center;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .4s,transform .4s var(--ease)}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.has-mcta .totop{bottom:calc(84px + env(safe-area-inset-bottom))}
+@media (min-width:901px){body.has-mcta .totop{bottom:24px}}
+/* tablas y pasos de las guías */
+.tbl-wrap{overflow-x:auto;margin:6px 0 18px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);font-weight:600;padding:12px 14px;border-bottom:1px solid var(--primary)}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);color:#3b4151}
+.tbl.sz tr:nth-child(even) td{background:var(--sand)}
+.steps{counter-reset:st;list-style:none;padding:0!important;margin:10px 0 16px}
+.steps li{counter-increment:st;position:relative;padding:4px 0 14px 50px}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:14px}
+.steps li b{color:var(--primary);font-weight:600}.steps li b::after{content:' '}
+.guide .note{margin-top:28px}
 </style>
 </head>
 <body>
@@ -694,15 +754,24 @@ html.cookie-soft .cookie{top:auto;bottom:16px!important;transform:translate(-50%
 
 <main id="app"></main>
 
+<section class="news-band" aria-label="Newsletter"><div class="in"><h2>Suscríbete a nuestra newsletter</h2><p>Nuevas colecciones y ventas privadas, antes que nadie y sin ruido.</p>
+  <form id="news"><input type="email" required placeholder="Tu correo electrónico" aria-label="Correo electrónico"><button>Suscribirme</button></form>
+  <small>Al suscribirte aceptas la <a href="#privacidad">política de privacidad</a>. Puedes darte de baja en cada correo.</small><div class="ok" id="newsOk" role="status"></div></div></section>
 <footer>
   <div class="fgrid">
-    <div><div class="logo"><b class="sig">Alba del Mar</b></div><p style="max-width:260px;font-size:13px">Zapatos de mujer hechos a mano, pensados para estrenar cada mañana.</p><p style="font-size:13px;margin-top:10px">Calle Ejemplo 1, 03201 Elche<br><a href="#contacto" style="text-decoration:underline">Ver mapa y horario</a></p></div>
-    <div><h4>Tienda</h4><ul><li><a href="#tienda">Colección</a></li><li><a href="#bailarinas">Bailarinas</a></li><li><a href="#salones">Salones</a></li><li><a href="#destalonados">Destalonados</a></li><li><a href="#mocasines">Mocasines</a></li><li><a href="#zapatillas">Zapatillas</a></li><li><a href="#novedades">Novedades</a></li><li><a href="#tienda">Todo</a></li></ul></div>
-    <div><h4>Ayuda</h4><ul><li><a href="#preguntas">Preguntas frecuentes</a></li><li><a href="#preguntas">Envíos y devoluciones</a></li><li><a href="#contacto">Contacto</a></li><li><a href="#contacto">Cómo llegar</a></li></ul></div>
-    <div><h4>La casa</h4><ul><li><a href="#nosotros">Nosotros y el equipo</a></li><li><a href="#nosotros">Casos de éxito</a></li><li><a href="#privacidad">Política de privacidad</a></li></ul><div class="foot-promise"><i></i>Respondemos en menos de 24 h laborables</div></div>
+    <div class="fbrand"><div class="logo"><b class="sig">Alba del Mar</b></div><p style="max-width:260px;font-size:13px">Zapatos de mujer hechos a mano, pensados para estrenar cada mañana.</p><p style="font-size:13px;margin-top:10px">Calle Ejemplo 1, 03201 Elche<br><a href="#contacto" style="text-decoration:underline">Ver mapa y horario</a></p><div class="foot-promise"><i></i>Respondemos en menos de 24 h laborables</div></div>
+    <div><h4>Tienda</h4><ul><li><a href="#novedades">Novedades</a></li><li><a href="#bailarinas">Bailarinas</a></li><li><a href="#salones">Salones</a></li><li><a href="#destalonados">Destalonados</a></li><li><a href="#mocasines">Mocasines</a></li><li><a href="#zapatillas">Zapatillas</a></li><li><a href="#tienda">Toda la colección</a></li></ul></div>
+    <div><h4>Guía de compra</h4><ul><li><a href="#envios">Envíos</a></li><li><a href="#envios-pagos">Formas de pago</a></li><li><a href="#envios-cambios">Cambios y devoluciones</a></li><li><a href="#tallas">Guía de tallas</a></li><li><a href="#cuidado">Cuidado del calzado</a></li></ul></div>
+    <div><h4>Ayuda</h4><ul><li><a href="#preguntas">Preguntas frecuentes</a></li><li><a href="#contacto">Contacto</a></li><li><a href="#contacto">Cómo llegar</a></li><li><a href="#nosotros">Nosotros y el equipo</a></li><li><a href="#nosotros">Casos de éxito</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="#aviso-legal">Aviso legal</a></li><li><a href="#condiciones">Condiciones de venta</a></li><li><a href="#privacidad">Política de privacidad</a></li><li><a href="#cookies">Política de cookies</a></li><li><button class="flink" data-cookie="reset">Configuración de cookies</button></li></ul></div>
   </div>
-  <div class="copy"><span>© 2026 Alba del Mar</span><span>Web de demostración · los productos y precios son de ejemplo</span></div>
+  <div class="fbar">
+    <div class="fsoc"><span>Síguenos</span><button class="soc" data-soon="Instagram" aria-label="Instagram de Alba del Mar (enlace pendiente)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></button><button class="soc" data-soon="TikTok" aria-label="TikTok de Alba del Mar (enlace pendiente)"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2 4.2 4.5 4.5"/></svg></button><button class="soc" data-soon="Facebook" aria-label="Facebook de Alba del Mar (enlace pendiente)"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></button><button class="soc" data-soon="Pinterest" aria-label="Pinterest de Alba del Mar (enlace pendiente)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 8.5c3-1 5 .8 4.5 3.3-.4 2-2.4 2.9-3.7 1.9M11.5 10l-2 9"/></svg></button><button class="soc" data-soon="YouTube" aria-label="YouTube de Alba del Mar (enlace pendiente)"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></button></div>
+    <div class="fpay" aria-label="Formas de pago"><span class="pay" title="Visa">VISA</span><span class="pay mc" title="Mastercard"><i></i><i></i></span><span class="pay" title="PayPal"><b>Pay</b>Pal</span><span class="pay" title="Bizum">bizum</span></div>
+  </div>
+  <div class="copy"><span>© 2026 Alba del Mar · Hecho en España</span><span>Web de demostración · los productos y precios son de ejemplo</span></div>
 </footer>
+<button class="totop" id="totop" aria-label="Volver arriba"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <div class="scrim" id="scrim"></div>
 
@@ -831,18 +900,17 @@ function home(){
   </section>
   <section class="sec">
     <div class="sec-head reveal"><h2>Servicios</h2></div>
-    <div class="services">
-      <div class="svc reveal"><div class="box"><svg viewBox="0 0 48 48"><path d="M4 14h26v20H4zM30 20h8l6 7v7H30z"/><circle cx="13" cy="36" r="4"/><circle cx="36" cy="36" r="4"/></svg></div><span class="link">Envío gratis</span><p>En 24–48 h desde 150 €</p></div>
-      <div class="svc reveal" style="--d:.1s"><div class="box"><svg viewBox="0 0 48 48"><path d="M10 18a15 15 0 1 1-2 12M10 8v10h10"/></svg></div><span class="link">Cambios fáciles</span><p>30 días, recogida en casa</p></div>
-      <div class="svc reveal" style="--d:.2s"><div class="box"><svg viewBox="0 0 48 48"><path d="M6 34c0-8 6-10 14-12l6-10 6 2-2 10c8 2 12 4 12 10v4H6z"/></svg></div><span class="link">Cuidado y reparación</span><p>Tapas y suelas en nuestro taller</p></div>
-      <div class="svc reveal" style="--d:.3s"><div class="box"><svg viewBox="0 0 48 48"><path d="M6 10h36v24H20l-8 7v-7H6z"/><path d="M14 19h20M14 26h12"/></svg></div><span class="link">Te asesoramos</span><p>Tallas y hormas por chat</p></div>
+    <div class="services svc-photos">
+      <a class="svc reveal" href="#cuidado"><div class="box ph-sand"><img class="cut" src="cat/9000-0.webp" alt="Bailarina de Alba del Mar en ante y corcho" loading="lazy"></div><span class="link">Cuidado del calzado</span><p>Cómo limpiar piel, ante y tejidos</p></a>
+      <a class="svc reveal" style="--d:.1s" href="#tallas"><div class="box"><img src="vid/story.webp" alt="Pies de la modelo con destalonados de lazo en la pasarela" loading="lazy"></div><span class="link">Guía de tallas</span><p>Mide tu pie y elige bien a la primera</p></a>
+      <a class="svc reveal" style="--d:.2s" href="#envios"><div class="box ph-sky"><img class="cut" src="cat/350-49.webp" alt="Destalonado azul con lazo de Alba del Mar" loading="lazy"></div><span class="link">Envíos y devoluciones</span><p>24–48 h · 30 días para cambiar</p></a>
+      <a class="svc reveal" style="--d:.3s" href="#contacto"><div class="box"><img src="vid/m060.webp" alt="Modelo desfilando con zapatos de Alba del Mar" loading="lazy" style="object-position:50% 40%"></div><span class="link">Contacto</span><p>Te respondemos en menos de 24 h</p></a>
     </div>
   </section>
   ${reviews()}
   <section class="sec" style="padding-top:20px"><div class="sec-head reveal"><span class="eyebrow">Ayuda</span><h2>Preguntas frecuentes</h2></div>${faqHtml()}
     <div class="note reveal">¿No está tu duda? <a class="link" href="#contacto">Escríbenos</a></div></section>
-  ${promise()}
-  ${newsletter()}`;
+  ${promise()}`;
 }
 const newsletter=()=>`<section class="news"><span class="eyebrow reveal">Newsletter</span><h2 class="reveal">Sé la primera persona en verlo</h2><p class="reveal">Nuevas colecciones y ventas privadas, sin ruido.</p>
   <form id="news" class="reveal"><input type="email" required placeholder="Tu correo electrónico" aria-label="Correo electrónico"><button>SUSCRIBIRME</button></form><div class="ok" id="newsOk"></div></section>`;
@@ -894,7 +962,7 @@ function shop(){
   <div class="toolbar"><button class="filter-btn" data-open="filters"><svg viewBox="0 0 24 24"><path d="M3 7h10M17 7h4M3 17h4M11 17h10"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>FILTRAR</button>
     <div class="tb-r"><span id="count"></span><div class="view-t"><button class="v1 ${bigGrid?'on':''}" data-view="1" aria-label="Vista grande"><i></i></button><button class="v4 ${bigGrid?'':'on'}" data-view="0" aria-label="Vista en cuadrícula"><i></i><i></i><i></i><i></i></button></div></div></div>
   <div class="chips" id="chips"></div>
-  <div class="grid ${bigGrid?'big':''}" id="grid"></div>${newsletter()}`;
+  <div class="grid ${bigGrid?'big':''}" id="grid"></div>`;
 }
 function fillGrid(){
   const l=shopList(), g=$('#grid'); if(!g) return;
@@ -952,8 +1020,8 @@ const RESP='menos de 24 horas laborables';   // promesa de tiempo de respuesta
 const FAQ=[
  ['¿Cuánto tarda el envío y cuánto cuesta?','Preparamos tu pedido el mismo día laborable y llega en 24–48 h a la península. El envío es gratis a partir de 150 €; por debajo, verás el coste exacto en la cesta antes de pagar.'],
  ['¿Puedo cambiar o devolver mi pedido?','Sí. Tienes 30 días desde que lo recibes para cambiarlo o devolverlo, con recogida en casa. Solo pedimos que el par esté sin usar y en su caja. <a href="#contacto">Escríbenos</a> y lo gestionamos.'],
- ['¿Cómo sé cuál es mi talla?','Nuestros modelos tallan normal: pide tu talla habitual. Si estás entre dos tallas, en tacones elige la mayor y en mocasines la menor. En la ficha de cada zapato tienes la guía de tallas.'],
- ['¿Cómo cuido mis zapatos?','Cepíllalos con suavidad tras cada uso, guárdalos en su funda y evita la lluvia intensa las primeras puestas. Si lo necesitan, en nuestro taller cambiamos tapas y suelas.'],
+ ['¿Cómo sé cuál es mi talla?','Nuestros modelos tallan normal: pide tu talla habitual. Si estás entre dos tallas, en tacones elige la mayor y en mocasines la menor. Tienes la tabla completa en la <a href="#tallas">guía de tallas</a>.'],
+ ['¿Cómo cuido mis zapatos?','Cepíllalos con suavidad tras cada uso, guárdalos en su funda y evita la lluvia intensa las primeras puestas. Si lo necesitan, en nuestro taller cambiamos tapas y suelas. Más consejos en <a href="#cuidado">cuidado del calzado</a>.'],
  ['¿Qué formas de pago aceptáis?','Tarjeta de crédito y débito y otros métodos habituales. El pago se hace en una pasarela segura y nosotros nunca vemos los datos de tu tarjeta.'],
 ];
 const faqHtml=()=>`<div class="faq reveal">${FAQ.map(([q,a],i)=>`<details ${i===0?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
@@ -1029,8 +1097,66 @@ function notFound(){return `<section class="nf"><div class="big" aria-hidden="tr
   <div class="row-links"><a class="btn fill" style="width:auto;padding:0 40px" href="#tienda">Ver la colección</a><button class="btn dark" data-open="search">Buscar un zapato</button></div>
   <div class="more"><a class="link" href="#inicio">Inicio</a><a class="link" href="#novedades">Novedades</a><a class="link" href="#preguntas">Preguntas frecuentes</a><a class="link" href="#contacto">Contacto</a></div></div></section>`}
 
+
+const M=t=>`<mark>[${t}]</mark>`, PH='<p><span class="ph">Plantilla · rellenar lo marcado y revisar con un asesor legal</span></p>';
+function avisoLegal(){return pageHead('Aviso legal','',[['Aviso legal']])+`<div class="wrap"><div class="legal">${PH}
+  <h2>1. Datos del titular</h2><p>En cumplimiento de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI), te informamos de que esta web es de:</p>
+  <ul><li>Titular: ${M('razón social')}</li><li>NIF: ${M('NIF')}</li><li>Domicilio: ${M('dirección completa')}</li><li>Correo: ${M('correo')} · Teléfono: ${M('teléfono')}</li><li>Datos registrales: ${M('Registro Mercantil, tomo, folio, hoja')}</li></ul>
+  <h2>2. Objeto</h2><p>Esta web presenta la colección de calzado de mujer de Alba del Mar y permite comprarla en línea. Usarla implica aceptar este aviso legal y las <a href="#condiciones">condiciones de venta</a>.</p>
+  <h2>3. Propiedad intelectual</h2><p>Los textos, fotografías, vídeos, diseños y la marca Alba del Mar pertenecen a su titular o se usan con permiso. No se pueden copiar ni reutilizar sin autorización por escrito.</p>
+  <h2>4. Responsabilidad</h2><p>Cuidamos que la información sea correcta y esté al día, pero puede contener errores puntuales que corregiremos en cuanto los detectemos. No respondemos del contenido de webs externas enlazadas desde aquí.</p>
+  <h2>5. Datos personales y cookies</h2><p>Lo explicamos en la <a href="#privacidad">política de privacidad</a> y en la <a href="#cookies">política de cookies</a>.</p>
+  <h2>6. Ley aplicable</h2><p>Este aviso se rige por la ley española. Si eres consumidor, para cualquier conflicto serán competentes los juzgados de tu domicilio.</p>
+  <p style="margin-top:30px;color:var(--muted)">Última actualización: ${M('fecha')}.</p></div></div>`}
+function condiciones(){return pageHead('Condiciones de venta','',[['Condiciones de venta']])+`<div class="wrap"><div class="legal">${PH}
+  <h2>1. Quién vende</h2><p>${M('razón social')}, NIF ${M('NIF')}, con domicilio en ${M('dirección completa')}. Contacto: ${M('correo')}.</p>
+  <h2>2. Productos y precios</h2><p>Los precios se muestran en euros con el IVA incluido. Los gastos de envío, si los hay, se indican en la cesta antes de pagar. Las fotos reflejan el producto con la mayor fidelidad posible; el color puede variar ligeramente según la pantalla.</p>
+  <h2>3. Cómo comprar</h2><p>Elige modelo, color y talla, añádelo a la cesta y completa tus datos y el pago. Te enviaremos un correo de confirmación con el resumen del pedido, que es tu justificante de compra.</p>
+  <h2>4. Pago</h2><p>Se paga en una pasarela segura con los métodos indicados en <a href="#envios-pagos">formas de pago</a>. Alba del Mar no ve ni guarda los datos de tu tarjeta.</p>
+  <h2>5. Envío</h2><p>Preparamos el pedido el mismo día laborable y llega en 24–48 h a la península. Para Baleares, Canarias, Ceuta, Melilla y el extranjero: ${M('plazos y costes')}. Más detalles en <a href="#envios">envíos</a>.</p>
+  <h2>6. Derecho de desistimiento</h2><p>Como consumidor, tienes 14 días naturales desde que recibes el pedido para desistir de la compra sin dar explicaciones. Además, Alba del Mar amplía ese plazo a 30 días para cambios y devoluciones. El par debe estar sin usar y en su caja. Te devolvemos el importe por el mismo medio de pago en un máximo de 14 días desde que recibimos la devolución. Coste de la devolución: ${M('gratuita / a cargo del cliente')}.</p>
+  <h2>7. Garantía</h2><p>Todos los productos tienen la garantía legal de conformidad de 3 años desde la entrega. Si un par tiene un defecto, <a href="#contacto">escríbenos</a> y lo reparamos, cambiamos o reembolsamos.</p>
+  <h2>8. Atención al cliente y reclamaciones</h2><p>Te respondemos en ${RESP} en ${M('correo')} o en el ${M('teléfono')}. Tenemos hojas de reclamaciones a tu disposición. ${M('Indicar si la empresa está adherida al sistema arbitral de consumo')}.</p>
+  <h2>9. Ley aplicable</h2><p>Estas condiciones se rigen por la ley española y por la normativa de defensa de los consumidores y usuarios.</p>
+  <p style="margin-top:30px;color:var(--muted)">Última actualización: ${M('fecha')}.</p></div></div>`}
+function cookiesPol(){return pageHead('Política de cookies','',[['Política de cookies']])+`<div class="wrap"><div class="legal">${PH}
+  <h2>1. Qué son</h2><p>Las cookies y tecnologías parecidas (como el almacenamiento local del navegador) guardan pequeños datos en tu dispositivo para que la web funcione o para saber cómo se usa.</p>
+  <h2>2. Cuáles usamos</h2>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Nombre</th><th>Para qué</th><th>Tipo</th><th>Duración</th></tr></thead><tbody>
+  <tr><td>alba-cart, alba-favs</td><td>Recordar tu cesta y tu lista de deseos</td><td>Técnica, propia</td><td>Hasta que la borres</td></tr>
+  <tr><td>alba-consent</td><td>Recordar tu respuesta sobre las cookies</td><td>Técnica, propia</td><td>Hasta que cierres el navegador</td></tr>
+  <tr><td>_ga, _ga_*</td><td>Medir visitas de forma agregada con Google Analytics</td><td>Analítica, de Google</td><td>2 años · solo si las aceptas</td></tr>
+  </tbody></table></div>
+  <h2>3. Cómo cambiar tu decisión</h2><p>Puedes aceptar o rechazar las cookies de analítica cuando quieras: <button class="link" data-cookie="reset" style="font-size:11px">configuración de cookies</button>. También puedes borrarlas desde los ajustes de tu navegador (Chrome, Safari, Firefox o Edge, en el apartado de privacidad).</p>
+  <h2>4. Más información</h2><p>Cómo tratamos tus datos: <a href="#privacidad">política de privacidad</a>. Cómo usa Google los datos de Analytics: policies.google.com/privacy.</p>
+  <p style="margin-top:30px;color:var(--muted)">Última actualización: ${M('fecha')}.</p></div></div>`}
+const SZ=[[35,'22,5','2,5','5'],[36,'23,1','3,5','6'],[37,'23,8','4','6,5'],[38,'24,5','5','7,5'],[39,'25,1','6','8,5'],[40,'25,8','6,5','9'],[41,'26,5','7,5','10']];
+function tallas(){return pageHead('Guía de tallas','Mide tu pie en dos minutos y elige tu talla de Alba del Mar a la primera.',[['Guía de tallas']])+`<div class="wrap"><div class="legal guide">
+  <p><span class="ph">Tabla orientativa · pendiente de confirmar con las hormas de Alba del Mar</span></p>
+  <h2>Tabla de tallas</h2>
+  <div class="tbl-wrap"><table class="tbl sz"><thead><tr><th>Talla EU</th><th>Largo del pie</th><th>UK</th><th>US</th></tr></thead><tbody>
+  ${SZ.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]} cm</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>
+  <h2>Cómo medir tu pie</h2>
+  <ol class="steps"><li><b>Prepara</b>una hoja de papel en el suelo, pegada a una pared, y ponte los calcetines finos que usarías con los zapatos.</li>
+  <li><b>Apoya el talón</b>contra la pared, de pie y con el peso repartido.</li>
+  <li><b>Marca</b>la punta del dedo más largo con un lápiz bien vertical.</li>
+  <li><b>Mide</b>en centímetros desde el borde del papel hasta la marca. Repite con el otro pie y quédate con la medida mayor.</li></ol>
+  <p>Mide al final del día: el pie está algo más hinchado y la medida es más fiable.</p>
+  <h2>Cómo tallan nuestros modelos</h2><ul><li>En general tallan normal: pide tu talla habitual.</li><li>Si estás entre dos tallas: en salones y destalonados elige la mayor; en mocasines, la menor, porque la piel cede con el uso.</li><li>Si tienes el pie ancho, <a href="#contacto">escríbenos</a> y te decimos qué hormas te sentarán mejor.</li></ul>
+  <div class="note">¿Dudas con tu talla? Si no te queda bien, tienes 30 días para <a href="#envios-cambios">cambiarla</a>.</div></div></div>`}
+function cuidado(){return pageHead('Cuidado del calzado','Unos minutos de cuidado hacen que tus zapatos de Alba del Mar duren años.',[['Cuidado del calzado']])+`<div class="wrap"><div class="legal guide">
+  <h2>Lo básico para cualquier par</h2><ul><li>Déjalos airear 24 horas entre puestas y guárdalos en su funda, lejos del sol directo.</li><li>Usa una horma de madera o papel de seda dentro para que mantengan la forma.</li><li>Si se mojan, sécalos a temperatura ambiente, rellenos de papel. Nunca cerca de un radiador.</li><li>Las primeras puestas, evita la lluvia intensa.</li></ul>
+  <h2>Piel y napa</h2><ul><li>Quita el polvo con un paño suave y seco tras cada uso.</li><li>Hidrata cada pocas semanas con una crema incolora o del mismo tono, en capa fina, y abrillanta con un paño.</li></ul>
+  <h2>Ante y serraje</h2><ul><li>Cepíllalo en seco, siempre en el mismo sentido, con un cepillo de crepé o de cerdas suaves.</li><li>Antes de estrenarlos, aplica un spray impermeabilizante para ante.</li><li>Para manchas pequeñas, usa una goma especial para ante. No uses agua ni cremas grasas.</li></ul>
+  <h2>Pieles estampadas y lazos de tela</h2><ul><li>Limpia con un paño apenas húmedo, sin frotar, para no dañar el estampado.</li><li>Los lazos de grosgrain se cepillan en seco; si se manchan, toca solo la zona con un paño húmedo.</li></ul>
+  <h2>Reparaciones en nuestro taller</h2><p>Cambiamos tapas y suelas para alargar la vida de tus zapatos. <a href="#contacto">Escríbenos</a> y te contamos cómo enviarlos y cuánto cuesta. ${M('precios y plazos del taller')}</p></div></div>`}
+function envios(){return pageHead('Envíos, pagos y devoluciones','Todo lo que necesitas saber antes y después de comprar.',[['Envíos, pagos y devoluciones']])+`<div class="wrap"><div class="legal guide">
+  <h2 id="sec-envios">Envíos</h2><ul><li>Preparamos tu pedido el mismo día laborable y llega en 24–48 h a la península.</li><li>Envío gratis a partir de 150 €. Por debajo, verás el coste exacto en la cesta antes de pagar: ${M('coste')}.</li><li>Baleares, Canarias, Ceuta, Melilla y envíos internacionales: ${M('plazos y costes')}.</li><li>Te enviamos el número de seguimiento por correo en cuanto sale el pedido.</li></ul>
+  <h2 id="sec-pagos">Formas de pago</h2><div class="fpay big">${document.querySelector('.fpay')?document.querySelector('.fpay').innerHTML:''}</div><p>El pago se hace en una pasarela segura. Alba del Mar nunca ve ni guarda los datos de tu tarjeta. ${M('confirmar los métodos activos en Shopify')}</p>
+  <h2 id="sec-cambios">Cambios y devoluciones</h2><ol class="steps"><li><b>Tienes 30 días</b>desde que recibes el pedido. El par debe estar sin usar y en su caja.</li><li><b>Escríbenos</b>desde <a href="#contacto">contacto</a> con tu número de pedido y si quieres cambio de talla, de modelo o el reembolso.</li><li><b>Recogemos en casa</b>el paquete, sin que tengas que ir a ninguna oficina.</li><li><b>Te devolvemos el dinero</b>por el mismo medio de pago en un máximo de 14 días desde que lo recibimos, o te enviamos el nuevo par.</li></ol>
+  <p>Las condiciones completas están en las <a href="#condiciones">condiciones de venta</a>.</p></div></div>`}
 /* ================= RUTAS, TÍTULOS Y METADESCRIPCIONES ================= */
-const INFO={contacto,gracias,nosotros,preguntas,privacidad};
+const INFO={contacto,gracias,nosotros,preguntas,privacidad,'aviso-legal':avisoLegal,condiciones,cookies:cookiesPol,tallas,cuidado,envios};
 const META={
  home:['Alba del Mar — Zapatos de mujer hechos en España','Colección Verano 2026 de Alba del Mar: bailarinas, salones, destalonados, mocasines y zapatillas de mujer en piel y ante. Hecho en España.'],
  tienda:['Colección Verano 2026 — Alba del Mar','Los 38 modelos de la colección Verano 2026 de Alba del Mar en 71 colores: bailarinas, salones, destalonados, mocasines y zapatillas.'],
@@ -1047,12 +1173,19 @@ const META={
  nosotros:['Nosotros: el equipo y el taller — Alba del Mar','Conoce al equipo de Alba del Mar, cómo hacemos cada par y las historias de nuestros clientes.'],
  preguntas:['Preguntas frecuentes: envíos, cambios y tallas — Alba del Mar','Respuestas sobre plazos de envío, cambios y devoluciones, tallas, cuidado del calzado y formas de pago en Alba del Mar.'],
  privacidad:['Política de privacidad — Alba del Mar','Cómo trata Alba del Mar tus datos personales, para qué los usa, las cookies y cómo ejercer tus derechos.'],
+ 'aviso-legal':['Aviso legal — Alba del Mar','Datos del titular de la web de Alba del Mar, condiciones de uso, propiedad intelectual y ley aplicable.'],
+ condiciones:['Condiciones de venta — Alba del Mar','Precios, pago, envío, desistimiento, cambios en 30 días y garantía de 3 años en la tienda online de Alba del Mar.'],
+ cookies:['Política de cookies — Alba del Mar','Qué cookies usa la web de Alba del Mar, para qué sirven, cuánto duran y cómo cambiar tu elección.'],
+ tallas:['Guía de tallas de zapatos de mujer — Alba del Mar','Tabla de tallas EU, UK y US con el largo del pie en centímetros, cómo medir tu pie en casa y cómo tallan los modelos de Alba del Mar.'],
+ cuidado:['Cuidado del calzado: piel, ante y tejidos — Alba del Mar','Cómo limpiar, hidratar y guardar zapatos de piel, napa, ante y tejidos para que duren años. Reparaciones en nuestro taller.'],
+ envios:['Envíos, pagos y devoluciones — Alba del Mar','Envío en 24–48 h y gratis desde 150 €, formas de pago seguras y 30 días para cambios y devoluciones con recogida en casa.'],
  nf:['Página no encontrada (404) — Alba del Mar','La página que buscas no existe. Vuelve a la colección de Alba del Mar.']};
 function route(){
   const h=(location.hash||'#inicio').slice(1);
   const pm=h.match(/^p-(\d+)(?:-c(\d+))?$/); if(pm&&byId(pm[1])){const id=pm[1],pr=byId(id),ci=pm[2]?Math.min(+pm[2],pr.colors.length-1):0; if(pdp.id!==id||pm[2]) pdp={id,color:pr.colors[ci],size:null,flip:false}; return 'product'}
   if(SHOP[h]){ if(shopKey!==h){shopKey=h;filters={cat:[],color:[],heel:[],sort:'rel'}} return 'shop'}
   if(h==='inicio'||h==='') return 'home';
+  if(h==='envios-pagos'||h==='envios-cambios'){rh.goSec='sec-'+h.slice(7);return 'envios'}
   if(INFO[h]) return h;
   return 'nf';
 }
@@ -1070,7 +1203,7 @@ function render(){
   const m=$('#mcta'), hide=v==='shop'||v==='gracias';
   m.innerHTML= p?`<button class="btn fill" data-add>${hasPrice(p)?'Añadir a la cesta · '+eur(p.price):'Consultar disponibilidad'}</button>`: v==='contacto'?`<a class="btn fill" href="tel:900000000">Llamar · 900 000 000</a>`:`<a class="btn fill" href="#tienda">Comprar la colección</a>`;
   m.classList.toggle('on',!hide); document.body.classList.toggle('has-mcta',!hide);
-  window.scrollTo(0,0); onScroll(); observe(); closeAll(); pageview(); if(v==='contacto'&&rh.inq){const ta=$('textarea[name=mensaje]'); if(ta){ta.value=rh.inq; toast('Hemos preparado tu consulta: completa tus datos y envíala')} rh.inq=null} if(v==='home') rhStart();
+  window.scrollTo(0,0); if(rh.goSec){const g=document.getElementById(rh.goSec);rh.goSec=null;if(g)setTimeout(()=>scrollTo({top:g.getBoundingClientRect().top+scrollY-barsH()-20,behavior:'smooth'}),350)} onScroll(); observe(); closeAll(); pageview(); if(v==='contacto'&&rh.inq){const ta=$('textarea[name=mensaje]'); if(ta){ta.value=rh.inq; toast('Hemos preparado tu consulta: completa tus datos y envíala')} rh.inq=null} if(v==='home') rhStart();
 }
 function go(fromCard){
   if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
@@ -1304,6 +1437,10 @@ document.addEventListener('submit',e=>{e.preventDefault(); if(e.target.id==='con
 /* barra de avisos rotatoria */
 let ai=0;setInterval(()=>{const s=$$('#announce .msg'),prev=s[ai];prev.classList.remove('on');prev.classList.add('out');setTimeout(()=>prev.classList.remove('out'),700);ai=(ai+1)%s.length;s[ai].classList.add('on')},4500);
 
+/* ================= PIE: redes (enlaces pendientes) y volver arriba ================= */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-soon]'); if(b){e.preventDefault();toast(`Enlace de ${b.dataset.soon} pendiente: falta la dirección de la cuenta`)}
+  if(e.target.closest('#totop')) scrollTo({top:0,behavior:'smooth'})});
+addEventListener('scroll',()=>{const t=$('#totop'); if(t) t.classList.toggle('on',scrollY>innerHeight*1.2)},{passive:true});
 /* ================= COOKIES: hay que contestar antes de usar la web ================= */
 function cookieMode(){const open=$('#cookie').classList.contains('on'),soft=open&&location.hash==='#privacidad',hard=open&&!soft;
   document.documentElement.classList.toggle('cookie-lock',hard);document.documentElement.classList.toggle('cookie-soft',soft);
