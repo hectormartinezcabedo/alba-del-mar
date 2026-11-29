@@ -1096,7 +1096,7 @@ function rhUseFrames(){
   (async()=>{for(let k=0;k<order.length;k+=8) await Promise.all(order.slice(k,k+8).map(load))})();
 }
 function rhNearest(i){if(!rh.frames)return null;for(let d=0;d<RH_NF;d++){if(rh.frames[i-d])return rh.frames[i-d];if(rh.frames[i+d])return rh.frames[i+d]}return null}
-function rhResize(){const c=$('#rhCanvas');if(!c)return;const dpr=Math.min(devicePixelRatio||1,2),w=c.clientWidth||innerWidth,h=c.clientHeight||innerHeight;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);rh.last=''}
+function rhResize(){const c=$('#rhCanvas');if(!c)return;const dpr=Math.min(devicePixelRatio||1,3),w=c.clientWidth||innerWidth,h=c.clientHeight||innerHeight;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);rh.last=''}
 addEventListener('resize',rhResize);
 function rhDraw(P){
   const c=$('#rhCanvas'); if(!c||!c.width) return;
@@ -1125,6 +1125,7 @@ function rhDraw(P){
       iw=Math.max(W,H/ar); ih=iw*ar; ix=(W-iw)/2; iy=lerp(0,H-ih,eo(cl((vp-.2)/.65)));
       if(iw<W-1){ try{ const t=rhDraw.t||(rhDraw.t=document.createElement('canvas')),u=rhDraw.u||(rhDraw.u=document.createElement('canvas')); t.width=12;t.height=Math.max(2,Math.round(12*ar)); u.width=48;u.height=Math.max(4,Math.round(48*ar)); const tc=t.getContext('2d'),uc=u.getContext('2d'); tc.drawImage(im,0,0,t.width,t.height); uc.imageSmoothingEnabled=true; uc.drawImage(t,0,0,u.width,u.height); x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high'; const bw=W*1.3,bh=Math.max(H*1.3,bw*ar); x.drawImage(u,(W-bw)/2,(H-bh)/2,bw,bh) }catch(e){} x.fillStyle='rgba(13,36,51,.72)'; x.fillRect(0,0,W,H) }
     }
+    x.imageSmoothingEnabled=true; try{x.imageSmoothingQuality='high'}catch(e){}
     x.save(); x.translate(W/2,H*.6); x.scale(zoom,zoom); x.translate(-W/2,-H*.6); try{x.drawImage(im,ix,iy,iw,ih)}catch(e){} x.restore();
     if(!portrait&&iw<W-1){ const fw=Math.min(140,iw*.12);
       let g=x.createLinearGradient(ix,0,ix+fw,0); g.addColorStop(0,'rgba(13,36,51,.72)'); g.addColorStop(1,'rgba(13,36,51,0)'); x.fillStyle=g; x.fillRect(ix,0,fw,H);
