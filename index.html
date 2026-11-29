@@ -640,6 +640,10 @@ body.over:not(.scrolled) header .logo .sig,header .logo .sig{color:var(--primary
 .announce .msg{transition:opacity .3s ease,transform .45s var(--ease)}
 .announce .msg.out{opacity:0;transform:translateY(-12px)}
 .announce .msg.on{transition-delay:.32s}
+
+/* paneles cerrados: ocultos del todo (algunos navegadores de apps los dejaban asomar) */
+.drawer,.search{visibility:hidden;transition:transform .65s var(--ease),visibility 0s linear .65s}
+.drawer.on,.search.on{visibility:visible;transition:transform .65s var(--ease),visibility 0s}
 </style>
 </head>
 <body>
@@ -722,7 +726,7 @@ body.over:not(.scrolled) header .logo .sig,header .logo .sig{color:var(--primary
 <div class="cookie" id="cookie" role="dialog" aria-label="Cookies"><b>Cookies</b>Usamos cookies de analítica (Google Analytics) solo si las aceptas. Más detalles en la <a href="#privacidad">política de privacidad</a>.
   <div><button class="btn dark" data-cookie="no">Rechazar</button><button class="btn dark" data-cookie="yes" style="background:var(--ink);color:#fff">Aceptar</button></div></div>
 
-<script>
+<script>try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)scrollTo(0,0)}catch(e){}
 /* ================= CATÁLOGO VERANO 2026 (datos del catálogo de Alba del Mar) =================
    Cada modelo (Mod.) tiene sus colores; cada color, su foto. Precio: null = pendiente (se muestra "Precio a consultar").
    Para poner precios: añade price:89 (por ejemplo) en PRICES, con la referencia del modelo. */
