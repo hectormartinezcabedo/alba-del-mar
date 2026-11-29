@@ -635,6 +635,11 @@ body.over:not(.scrolled) header .logo .sig,header .logo .sig{color:var(--primary
   .rh-copy2 .btn.fill{height:40px;padding:0 26px}
   .rh-copy2{top:4%}
 }
+
+/* avisos: el mensaje que sale se va hacia arriba antes de que entre el siguiente (nunca se ven dos a la vez) */
+.announce .msg{transition:opacity .3s ease,transform .45s var(--ease)}
+.announce .msg.out{opacity:0;transform:translateY(-12px)}
+.announce .msg.on{transition-delay:.32s}
 </style>
 </head>
 <body>
@@ -1274,7 +1279,7 @@ function swapStage(){
 document.addEventListener('submit',e=>{e.preventDefault(); if(e.target.id==='contact'){location.hash='gracias';return} if(e.target.id==='news'){$('#newsOk').textContent='¡Gracias! (demo: no se ha enviado nada)';e.target.reset()}});
 
 /* barra de avisos rotatoria */
-let ai=0;setInterval(()=>{const s=$$('#announce .msg');s[ai].classList.remove('on');ai=(ai+1)%s.length;s[ai].classList.add('on')},4000);
+let ai=0;setInterval(()=>{const s=$$('#announce .msg'),prev=s[ai];prev.classList.remove('on');prev.classList.add('out');setTimeout(()=>prev.classList.remove('out'),700);ai=(ai+1)%s.length;s[ai].classList.add('on')},4500);
 
 /* ================= GOOGLE ANALYTICS (GA4) CON CONSENTIMIENTO ================= */
 const GA_ID='G-XXXXXXXXXX';   // ← pon aquí tu ID de medición de GA4
