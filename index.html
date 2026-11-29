@@ -580,6 +580,48 @@ footer a:hover{color:var(--secondary)}
 .proposal{position:fixed;right:16px;bottom:16px;z-index:56;background:#fff;color:var(--primary);border:1px solid var(--line);box-shadow:0 10px 30px rgba(27,73,101,.15);border-radius:30px;padding:8px 8px 8px 16px;font-size:12px;display:flex;gap:10px;align-items:center}
 .proposal b{font-weight:600}.proposal a{background:var(--primary);color:#fff;border-radius:20px;padding:6px 12px;font-size:11px;font-weight:600;letter-spacing:.04em}
 @media (max-width:900px){.proposal{bottom:84px;top:auto;right:10px;font-size:11px;padding:6px 6px 6px 12px}.logo .sig{font-size:42px}}
+
+/* ===================== BARRAS SUPERIORES FIJAS ===================== */
+:root{--bars-h:106px}
+.topbars{position:sticky;top:0;z-index:30;background:var(--paper)}
+.topbars header{position:relative;top:auto}
+.announce{height:36px;background:var(--sand);color:var(--primary);font-size:12.5px;letter-spacing:.02em;border-bottom:1px solid var(--line);padding:0 52px}
+.announce.closed{display:none}
+.announce .msg{max-width:calc(100% - 104px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.announce b{font-weight:600;letter-spacing:.04em}
+.ann-x{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--primary);transition:background .25s}
+.ann-x:hover{background:rgba(98,182,203,.2)}
+.ann-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}
+/* la cabecera siempre visible y sólida, también sobre el vídeo */
+header,body.over header,body.over.scrolled header{background:var(--paper)!important;color:var(--primary)!important;margin-bottom:0!important;box-shadow:0 1px 0 var(--line)!important}
+body.over:not(.scrolled) header .logo .sig,header .logo .sig{color:var(--primary)}
+.icons{align-items:center;gap:8px}
+.hsearch{display:flex;align-items:center;gap:2px;border-bottom:1px solid var(--line);padding-right:4px;margin-right:6px;transition:border-color .3s;cursor:text}
+.hsearch:focus-within,.hsearch:hover{border-color:var(--primary)}
+.hsearch input{width:170px;border:0;background:none;outline:none;font:inherit;font-size:13.5px;color:var(--text);padding:8px 2px}
+.hsearch input::placeholder{color:var(--muted)}
+.hsearch input::-webkit-search-cancel-button{display:none}
+.cart-pill{width:auto!important;height:40px!important;border-radius:22px!important;border:1.5px solid currentColor;padding:0 15px 0 13px;display:flex!important;gap:9px;align-items:center}
+.cart-pill:hover{background:var(--primary)!important;color:#fff;border-color:var(--primary)}
+.cart-pill em{position:static!important;transform:none!important;background:none!important;color:inherit!important;font-size:14px!important;font-weight:600!important;min-width:0!important;height:auto!important;padding:0!important}
+.cart-pill em.bump{animation:bump .5s var(--ease)}
+/* elementos que dependen de la altura de las barras */
+.toolbar{top:var(--bars-h)!important}
+.rh-sticky{top:var(--bars-h);height:calc(100vh - var(--bars-h));height:calc(100svh - var(--bars-h))}
+.rh-copy2{top:17%}
+@media (max-width:900px){
+  .announce{height:34px;font-size:11px;padding:0 40px}
+  .announce .msg{max-width:calc(100% - 80px)}
+  .ann-x{right:6px}
+  header{height:60px}
+  .hsearch{border:0;margin:0;padding:0}.hsearch input{display:none}
+  .icons{gap:2px}
+  .cart-pill{height:34px!important;padding:0 11px 0 9px;gap:6px;margin-left:4px}
+  .cart-pill svg{width:17px!important;height:17px!important}
+  .cart-pill em{font-size:13px!important}
+  .rh-copy2{top:6%}
+}
+@media (max-width:380px){.logo .sig{font-size:36px!important}.icons [data-go=favoritos]{display:none}}
 </style>
 </head>
 <body>
@@ -589,10 +631,12 @@ footer a:hover{color:var(--secondary)}
   <radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
 </defs></svg>
 
-<div class="announce" id="announce">
-  <span class="on">Envíos y devoluciones gratis en pedidos desde 150 €</span>
-  <span>Nueva colección Verano 2026 ya disponible</span>
-  <span>Hecho en España</span>
+<div class="topbars" id="topbars">
+<div class="announce" id="announce" role="region" aria-label="Avisos">
+  <span class="msg on"><b>ENVÍO GRATIS</b> y devoluciones en pedidos desde 150 €</span>
+  <span class="msg"><b>NUEVA COLECCIÓN</b> Verano 2026 ya disponible</span>
+  <span class="msg"><b>HECHO EN ESPAÑA</b> · 38 modelos en 71 colores</span>
+  <button class="ann-x" id="annClose" aria-label="Cerrar aviso"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 
 <header id="header">
@@ -601,12 +645,13 @@ footer a:hover{color:var(--secondary)}
     <b class="sig">Alba del Mar</b>
   </a>
   <div class="icons">
-    <button data-open="search" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></button>
+    <label class="hsearch"><button type="button" data-open="search" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg></button><input id="hq" type="search" placeholder="Buscar..." aria-label="Buscar en la tienda" autocomplete="off"></label>
     <button class="acct" data-toast="Área de cliente: disponible al conectar la tienda" aria-label="Mi cuenta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></button>
     <button data-go="favoritos" aria-label="Lista de deseos"><svg viewBox="0 0 24 24"><path d="M12 20S4 14.5 4 9a4.2 4.2 0 0 1 8-1.8A4.2 4.2 0 0 1 20 9c0 5.500-8 11-8 11Z"/></svg><em id="wishN"></em></button>
-    <button data-open="cart" id="cartBtn" aria-label="Cesta"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><em id="cartN"></em></button>
+    <button class="cart-pill" data-open="cart" id="cartBtn" aria-label="Cesta"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><em id="cartN">0</em></button>
   </div>
 </header>
+</div>
 
 <main id="app"></main>
 
@@ -1011,7 +1056,7 @@ function rhUseFrames(){
   (async()=>{for(let k=0;k<order.length;k+=8) await Promise.all(order.slice(k,k+8).map(load))})();
 }
 function rhNearest(i){if(!rh.frames)return null;for(let d=0;d<RH_NF;d++){if(rh.frames[i-d])return rh.frames[i-d];if(rh.frames[i+d])return rh.frames[i+d]}return null}
-function rhResize(){const c=$('#rhCanvas');if(!c)return;const dpr=Math.min(devicePixelRatio||1,2);c.width=Math.round(innerWidth*dpr);c.height=Math.round(innerHeight*dpr);rh.last=''}
+function rhResize(){const c=$('#rhCanvas');if(!c)return;const dpr=Math.min(devicePixelRatio||1,2),w=c.clientWidth||innerWidth,h=c.clientHeight||innerHeight;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);rh.last=''}
 addEventListener('resize',rhResize);
 function rhDraw(P){
   const c=$('#rhCanvas'); if(!c||!c.width) return;
@@ -1042,8 +1087,8 @@ function rhDraw(P){
 function rhTick(ms){
   const el=$('#rh'); if(!el){rh.run=false;return}
   const dt=Math.min(.05,rh.t?(ms-rh.t)/1000:0); rh.t=ms;
-  const r=el.getBoundingClientRect(), total=el.offsetHeight-innerHeight;
-  rh.p=cl(-r.top/total);
+  const r=el.getBoundingClientRect(), B=barsH(), total=el.offsetHeight-innerHeight+B;
+  rh.p=cl((B-r.top)/total);
   const tp=cl(rh.p/.8), reduce=matchMedia('(prefers-reduced-motion:reduce)').matches, v=$('#rhVideo');
   if(rh.mode==='video'&&v){
     const dur=v.duration||10, target=tp*dur, cur=v.currentTime;
@@ -1120,7 +1165,7 @@ let tT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on
 /* ================= CESTA Y DESEOS ================= */
 function badges(bump){
   const n=cart.reduce((a,l)=>a+l.q,0), c=$('#cartN'), w=$('#wishN');
-  c.textContent=n;c.classList.toggle('show',n>0);w.textContent=wish.length;w.classList.toggle('show',wish.length>0);
+  c.textContent=n;c.classList.add('show');w.textContent=wish.length;w.classList.toggle('show',wish.length>0);
   if(bump){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
   store.set('cart',cart);store.set('wish',wish);
 }
@@ -1201,7 +1246,7 @@ function swapStage(){
 document.addEventListener('submit',e=>{e.preventDefault(); if(e.target.id==='contact'){location.hash='gracias';return} if(e.target.id==='news'){$('#newsOk').textContent='¡Gracias! (demo: no se ha enviado nada)';e.target.reset()}});
 
 /* barra de avisos rotatoria */
-let ai=0;setInterval(()=>{const s=$$('#announce span');s[ai].classList.remove('on');ai=(ai+1)%s.length;s[ai].classList.add('on')},4000);
+let ai=0;setInterval(()=>{const s=$$('#announce .msg');s[ai].classList.remove('on');ai=(ai+1)%s.length;s[ai].classList.add('on')},4000);
 
 /* ================= GOOGLE ANALYTICS (GA4) CON CONSENTIMIENTO ================= */
 const GA_ID='G-XXXXXXXXXX';   // ← pon aquí tu ID de medición de GA4
@@ -1213,6 +1258,16 @@ const consent=store.get('consent',null);
 if(consent==='yes') loadGA(); else if(consent===null) setTimeout(()=>$('#cookie').classList.add('on'),2500);
 
 $('#ldFaq').textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:FAQ.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a.replace(/<[^>]+>/g,'')}}))});
+/* ===================== BARRAS SUPERIORES ===================== */
+function barsH(){const t=$('#topbars');return t?t.offsetHeight:0}
+function setBars(){document.documentElement.style.setProperty('--bars-h',barsH()+'px'); if(typeof rhResize==='function') rhResize()}
+try{ if(sessionStorage.getItem('alba-ann')==='closed') $('#announce').classList.add('closed') }catch(e){}
+$('#annClose').addEventListener('click',()=>{ $('#announce').classList.add('closed'); try{sessionStorage.setItem('alba-ann','closed')}catch(e){} setBars() });
+addEventListener('resize',setBars);
+// el buscador de la cabecera abre el buscador completo con lo que se ha escrito
+const hq=$('#hq'); if(hq){ const go=()=>{ $('#q').value=hq.value; openP('search'); hq.value=''; hq.blur() };
+  hq.addEventListener('focus',go); hq.addEventListener('keydown',e=>{ if(e.key==='Enter') go() }) }
+setBars();
 render(); badges();
 // búsqueda que llega desde la página 404
 try{const q0=sessionStorage.getItem('alba-q'); if(q0){sessionStorage.removeItem('alba-q'); setTimeout(()=>{$('#q').value=q0; openP('search')},500)}}catch(e){}
