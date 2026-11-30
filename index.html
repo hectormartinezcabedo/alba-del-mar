@@ -1351,6 +1351,7 @@ function rhTick(ms){
   // seguridad: si nada avanza durante 4 s, se desbloquea para no dejar a nadie atrapado
   rh.noProg = (tp0>rh.vp+.05 && rh.vp-rh.lastVp<.0005) ? rh.noProg+dt : 0; rh.lastVp=rh.vp;
   if(!rh.done && rh.noProg>4){ rh.done=true; onScroll() }
+  if(rh.vy!=null && rh.done && scrollY>=rhLockY()-2) rh.vy=null;   // ya terminado: la rueda vuelve a ser la normal
   if(rh.vy!=null){ const y=scrollY, d=rh.vy-y; if(Math.abs(d)<.6){ rhJump(rh.vy); rh.vy=null } else rhJump(y+d*Math.min(1,dt*10)) }
   if(!rh.done){const ly=rhLockY(); if(ly!==null && scrollY>ly+1) rhJump(ly)}
   if(r.bottom>0) rhDraw(rh.p);
@@ -1369,8 +1370,8 @@ if(!window.__rhLock){ window.__rhLock=true;
     if(e.ctrlKey||!$('#rh')) return;
     const ly=rhLockY(); if(ly===null) return;
     const inHero = scrollY < ly+2 && !(e.target.closest&&e.target.closest('.drawer,.search,.cookie,.modal'));
-    if(!inHero) return;
-    if(rh.done && e.deltaY>0 && scrollY>=ly-2) return;           // ya terminado: al salir del desfile, scroll normal
+    if(!inHero){ rh.vy=null; return }
+    if(rh.done && e.deltaY>0 && (scrollY>=ly-2 || (rh.vy!=null&&rh.vy>=ly-2))){ rh.vy=null; return }           // ya terminado: al salir del desfile, scroll normal
     e.preventDefault();
     const k=e.deltaMode===1?40:e.deltaMode===2?innerHeight:1;
     const max=rh.done?document.documentElement.scrollHeight:ly;   // sin terminar, nunca pasa del bloqueo
