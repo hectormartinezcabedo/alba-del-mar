@@ -903,7 +903,7 @@ function home(){
     <div style="text-align:center;margin-top:26px" class="reveal"><a class="link" href="#tienda">Ver toda la colección</a></div>
   </section>
   <section class="story">
-    <div class="art"><div class="arc"></div><img id="storyShoe" class="story-img" src="vid/story.webp" alt="Destalonados con lazo rosa de Alba del Mar sobre la pasarela roja" loading="lazy"></div>
+    <div class="art"><div class="arc"></div><img id="storyShoe" class="story-img" src="img/la-casa.webp" alt="Mujer saliendo de casa por una calle empedrada con destalonados azules de lazo de Alba del Mar" loading="lazy" style="object-position:58% 72%"></div>
     <div class="txt"><span class="eyebrow reveal">La casa</span>
       <h2 class="reveal" style="--d:.1s">Zapatos para <em>estrenar</em><br>cada mañana</h2>
       <p class="reveal" style="--d:.2s">En Alba del Mar cortamos, cosemos y montamos cada par en nuestro taller, en series pequeñas y con pieles elegidas una a una. Diseños limpios, hormas cómodas y un acabado que mejora con los años.</p>
@@ -1395,7 +1395,7 @@ function onScroll(){
   document.body.classList.toggle('in-hero',!!(rhEl&&y<rhEl.offsetTop+rhEl.offsetHeight-innerHeight*.5)); document.body.classList.toggle('scrolled',!!(rhEl?(rh.done&&y>rhEl.offsetHeight-innerHeight*1.02):y>innerHeight*.7));
   $('#header').classList.toggle('shadow',y>10);
   const hs=$('#heroShoe'); if(hs&&y<innerHeight) hs.style.transform=`translate(-50%,calc(-50% + ${y*.28}px)) rotate(${-y*.02}deg) scale(${1+y*.0004})`;
-  const ss=$('#storyShoe'); if(ss){const r=ss.getBoundingClientRect(),k=(r.top+r.height/2-innerHeight/2)/innerHeight; ss.style.transform=`translateY(${k*-60}px) rotate(${k*10}deg)`}
+  const ss=$('#storyShoe'); if(ss){const r=ss.getBoundingClientRect(),k=(r.top+r.height/2-innerHeight/2)/innerHeight; ss.style.transform=`scale(1.12) translateY(${Math.max(-1,Math.min(1,k))*-24}px)`}
 }
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('pointermove',e=>{
