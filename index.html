@@ -659,9 +659,9 @@ html.cookie-soft .cookie{top:auto;bottom:16px!important;transform:translate(-50%
 @media (max-width:640px){.cookie div{flex-direction:column-reverse}.cookie .btn{width:100%;flex:none!important;height:48px!important;min-height:48px}}
 
 /* barras de arriba algo translúcidas: se intuye lo que pasa por detrás */
-.topbars{background:transparent!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2)}
-.topbars .announce{background:rgba(239,236,230,.8)!important}
-.topbars header,body.over .topbars header,body.over.scrolled .topbars header{background:rgba(250,249,246,.8)!important}
+.topbars{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:translateZ(0)}
+.topbars .announce{background:rgba(239,236,230,.94)!important}
+.topbars header,body.over .topbars header,body.over.scrolled .topbars header{background:rgba(250,249,246,.92)!important}
 
 /* servicios con fotos */
 .svc-photos .svc{cursor:pointer;display:block}
@@ -724,7 +724,6 @@ body.has-mcta .totop{bottom:calc(84px + env(safe-area-inset-bottom))}
 .guide .note{margin-top:28px}
 
 /* fluidez del desfile: sin desenfoque detrás de las barras mientras se ve el vídeo, y capa del menú apagada si está cerrada */
-body.in-hero .topbars{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 body.in-hero .topbars header{background:rgba(250,249,246,.86)!important}body.in-hero .topbars .announce{background:rgba(239,236,230,.88)!important}
 body.in-hero .totop{opacity:0!important;pointer-events:none!important}
 .scrim{visibility:hidden;transition:opacity .5s,visibility 0s linear .5s!important}.scrim.on{visibility:visible;transition:opacity .5s!important}
