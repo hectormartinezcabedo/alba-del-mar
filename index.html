@@ -728,6 +728,13 @@ body.in-hero .topbars{-webkit-backdrop-filter:none!important;backdrop-filter:non
 body.in-hero .topbars header{background:rgba(250,249,246,.86)!important}body.in-hero .topbars .announce{background:rgba(239,236,230,.88)!important}
 body.in-hero .totop{opacity:0!important;pointer-events:none!important}
 .scrim{visibility:hidden;transition:opacity .5s,visibility 0s linear .5s!important}.scrim.on{visibility:visible;transition:opacity .5s!important}
+
+/* tarjetas de categoría: caben en la pantalla y el zapato no pisa el título */
+.tile{max-height:calc(100vh - var(--bars-h) - 48px);max-height:calc(100svh - var(--bars-h) - 48px);min-height:420px}
+.tile .art{inset:0 0 30% 0!important}
+.tile .art .shoe.photo{width:auto!important;height:auto;max-width:62%;max-height:min(calc((100svh - var(--bars-h) - 48px)*.6),39vw);object-fit:contain}
+.tile .ring{top:36%!important;width:auto!important;height:62%;aspect-ratio:1}
+@media (max-width:900px){.tile{max-height:none;min-height:0}.tile .art .shoe.photo{max-width:52%;max-height:min(50vw,44vh)}.tile .art{inset:0 0 34% 0!important}}
 </style>
 </head>
 <body>
