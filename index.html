@@ -754,6 +754,15 @@ body.in-hero .totop{opacity:0!important;pointer-events:none!important}
   header .cart-pill em.zero{display:none!important}
 }
 @media (max-width:360px){header .logo .sig{font-size:27px!important}}
+
+/* === compatibilidad Safari iPhone === */
+/* ventana de cookies centrada sin depender de min() ni de desplazamientos del 50 % */
+.cookie{left:16px!important;right:16px!important;width:auto!important;max-width:420px!important;margin:0 auto!important;top:50%!important;bottom:auto!important;transform:translateY(-46%) scale(.97)!important;-webkit-transform:translateY(-46%) scale(.97)!important;box-sizing:border-box}
+.cookie.on{transform:translateY(-50%)!important;-webkit-transform:translateY(-50%)!important}
+html.cookie-soft .cookie{top:auto!important;bottom:16px!important;transform:none!important;-webkit-transform:none!important}
+/* zapatos de las tarjetas: tamaño en unidades de pantalla (Safari calculaba 0 con porcentajes dentro de la rejilla) */
+.tile .art .shoe.photo{width:auto!important;height:auto!important;max-width:30vw!important;max-height:52vh!important;max-height:min(52vh,39vw)!important}
+@media (max-width:900px){.tile .art .shoe.photo{max-width:50vw!important;max-height:50vw!important;max-height:min(50vw,44vh)!important}}
 </style>
 </head>
 <body>
@@ -846,7 +855,7 @@ body.in-hero .totop{opacity:0!important;pointer-events:none!important}
 <div class="cookie" id="cookie" role="dialog" aria-modal="true" aria-label="Cookies"><b>Cookies</b>Usamos cookies de analítica (Google Analytics) solo si las aceptas. Más detalles en la <a href="#privacidad">política de privacidad</a>.
   <div><button class="btn dark" data-cookie="no">Rechazar</button><button class="btn dark" data-cookie="yes" style="background:var(--ink);color:#fff">Aceptar</button></div></div>
 
-<script>try{if('scrollRestoration' in history)history.scrollRestoration='manual';if(!location.hash)scrollTo(0,0)}catch(e){}
+<script>try{if('scrollRestoration' in history)history.scrollRestoration='manual';const top0=()=>{if(!location.hash||location.hash==='#inicio')scrollTo(0,0)};top0();addEventListener('load',()=>{top0();setTimeout(top0,60)});addEventListener('pageshow',e=>{if(e.persisted)top0()})}catch(e){}
 /* ================= CATÁLOGO VERANO 2026 (datos del catálogo de Alba del Mar) =================
    Cada modelo (Mod.) tiene sus colores; cada color, su foto. Precio: null = pendiente (se muestra "Precio a consultar").
    Para poner precios: añade price:89 (por ejemplo) en PRICES, con la referencia del modelo. */
