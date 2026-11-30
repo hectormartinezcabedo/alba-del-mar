@@ -1248,7 +1248,7 @@ let pendingCard=null;
 addEventListener('hashchange',()=>{go(pendingCard);pendingCard=null});
 
 /* ================= HERO PASARELA: vídeo de Veo guiado por el scroll ================= */
-const rhJump=y=>window.scrollTo({top:y,left:0,behavior:'instant'});
+const rhJump=y=>{const st=document.documentElement.style,prev=st.scrollBehavior;st.scrollBehavior='auto';window.scrollTo(0,y);st.scrollBehavior=prev};
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp=(a,b,t)=>a+(b-a)*t, eo=t=>1-Math.pow(1-t,3);
 const RH_N=240, RH_NF=120, rh={p:0,f:0,vp:0,run:false,last:'',t:0,zoom:0,poster:null,mode:'video',frames:null,stall:0,noProg:0,lastVp:0,want:false};
 // velocidad máxima (1 = velocidad real); al subir rebobina más rápido
@@ -1322,8 +1322,12 @@ function rhDraw(P){
   $('#rhCopy2').classList.toggle('show',rh.zoom>.25);
   $('#rhBar').style.width=(vp*100).toFixed(2)+'%';
 }
-function rhTick(ms){
-  const el=$('#rh'); if(!el){rh.run=false;return}
+function rhTick(t){ let go=true; try{ go=rhTickInner(t)!==false }catch(err){ rhReportError(err); rh.done=true } if(go) requestAnimationFrame(rhTick) }
+// si algo falla, se muestra abajo un aviso con el error (para poder diagnosticarlo con una captura)
+function rhReportError(err){ try{ let b=document.getElementById('errBox'); if(!b){ b=document.createElement('div'); b.id='errBox'; b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#8a1c1c;color:#fff;font:12px/1.4 monospace;padding:8px 10px;border-radius:6px;max-height:30vh;overflow:auto;white-space:pre-wrap'; b.onclick=()=>b.remove(); document.body.appendChild(b) } b.textContent+='Error: '+(err&&err.message||err)+(err&&err.stack?'\n'+String(err.stack).split('\n').slice(0,2).join('\n'):'')+'\n' }catch(e){} }
+addEventListener('error',e=>rhReportError(e.error||e.message));
+function rhTickInner(ms){
+  const el=$('#rh'); if(!el){rh.run=false;return false}
   const dt=Math.min(.05,rh.t?(ms-rh.t)/1000:0); rh.t=ms;
   const r=el.getBoundingClientRect(), B=barsH(), total=el.offsetHeight-innerHeight+B;
   rh.p=cl((B-r.top)/total);
@@ -1370,11 +1374,11 @@ function rhTick(ms){
   // seguridad: si nada avanza durante 4 s, se desbloquea para no dejar a nadie atrapado
   rh.noProg = (tp0>rh.vp+.05 && rh.vp-rh.lastVp<.0005) ? rh.noProg+dt : 0; rh.lastVp=rh.vp;
   if(!rh.done && rh.noProg>4){ rh.done=true; onScroll() }
-  if(rh.vy!=null && rh.done && scrollY>=rhLockY()-2) rh.vy=null;   // ya terminado: la rueda vuelve a ser la normal
+  if(rh.vy!=null && rh.done && scrollY>=rhLockY()-2 && rh.vy>=rhLockY()-2) rh.vy=null;   // ya terminado: la rueda vuelve a ser la normal
   if(rh.vy!=null){ const y=scrollY, d=rh.vy-y; if(Math.abs(d)<.6){ rhJump(rh.vy); rh.vy=null } else rhJump(y+d*Math.min(1,dt*10)) }
   if(!rh.done){const ly=rhLockY(); if(ly!==null && scrollY>ly+1) rhJump(ly)}
   if(r.bottom>0) rhDraw(rh.p);
-  requestAnimationFrame(rhTick);
+  return true;
 }
 // el primer toque en la pantalla "activa" el vídeo en los móviles que piden un gesto
 function rhUnlockMedia(){ const v=$('#rhVideo'); if(!v||rh.mode!=='video'||rh.unlocked) return; rh.unlocked=true;
