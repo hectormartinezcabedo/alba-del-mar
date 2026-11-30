@@ -763,6 +763,10 @@ html.cookie-soft .cookie{top:auto!important;bottom:16px!important;transform:none
 /* zapatos de las tarjetas: tamaño en unidades de pantalla (Safari calculaba 0 con porcentajes dentro de la rejilla) */
 .tile .art .shoe.photo{width:auto!important;height:auto!important;max-width:30vw!important;max-height:52vh!important;max-height:min(52vh,39vw)!important}
 @media (max-width:900px){.tile .art .shoe.photo{max-width:50vw!important;max-height:50vw!important;max-height:min(50vw,44vh)!important}}
+
+/* nombre centrado en vertical en la cabecera (la letra de firma tiene mucho espacio por debajo) */
+@media (min-width:901px){#header .logo .sig{position:relative;top:11.5px}}
+@media (max-width:900px){#header .logo .sig{position:relative;top:7px}}
 </style>
 </head>
 <body>
