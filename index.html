@@ -820,6 +820,15 @@ body.has-mcta .ctoast{bottom:calc(88px + env(safe-area-inset-bottom))}
 .pdp .thumbs button.on{border-color:var(--primary)}
 .pdp .thumbs .shoe{width:78%}
 @media (max-width:900px){.pdp .thumbs{gap:6px;padding:6px 0 0}.pdp .thumbs button{flex:0 0 calc((100% - 12px)/3.25)}}
+/* precio con descuento: tachado, precio actual y etiqueta de ahorro, en el azul de la marca */
+.price{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.pr-old{color:#8a93a3;font-weight:400;text-decoration:line-through}
+.pr-now{color:var(--primary);font-weight:700}
+.pr-save{background:rgba(27,73,101,.1);color:var(--primary);font-weight:600;border-radius:20px;padding:3px 10px;font-size:11px;white-space:nowrap}
+.card .price{font-size:14px}
+.info .price{font-size:18px;gap:6px 14px}
+.info .price .pr-now{font-size:30px;letter-spacing:-.01em}
+.info .price .pr-save{font-size:14px;padding:6px 14px}
 </style>
 </head>
 <body>
@@ -926,6 +935,9 @@ const P=P_RAW.map(p=>({...p,g:'mujer',price:PRICES[p.id]??CAT_PRICES[p.cat]??nul
   desc:`${({Bailarinas:'Bailarina',Salones:'Salón',Destalonados:'Destalonado',Mocasines:'Mocasín',Zapatillas:'Zapatilla'})[p.cat]} en ${p.mats.join(' / ').toLowerCase()}, ${p.heelTxt.toLowerCase()}`}));
 const byId=id=>P.find(p=>p.id===id);
 const hasPrice=p=>typeof p.price==='number';
+const DISC=20;   // % de descuento que se anuncia; el precio tachado se calcula a partir del precio de venta
+const oldPrice=p=>hasPrice(p)&&DISC?Math.round(p.price/(1-DISC/100)*100)/100:null;
+const priceHtml=p=>{const o=oldPrice(p); return o?`<s class="pr-old" aria-label="Antes ${eur(o)}">${eur(o)}</s><b class="pr-now">${eur(p.price)}</b><span class="pr-save">Ahorras ${Math.round((1-p.price/o)*100)}%</span>`:`<b class="pr-now">${eur(p.price)}</b>`};
 const eur=n=>typeof n==='number'?n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €':'Precio a consultar';
 const sizesFor=p=>[35,36,37,38,39,40,41];
 const cname=k=>COL[k]?COL[k].n:k;
@@ -954,7 +966,7 @@ function card(p,n=0,cls=''){
       <button class="heart ${wish.includes(p.id)?'on':''}" data-wish="${p.id}" aria-label="Añadir a la lista de deseos">${heartSvg}</button>
       <span class="quick">Ver producto</span></div>
     <div class="meta"><div class="new">${p.cat} · Mod. ${p.id}</div><h3>${p.name}</h3><p>${p.mats.join(' / ')} · ${p.heelTxt}</p>
-      <div class="price">${eur(p.price)}</div>
+      <div class="price">${priceHtml(p)}</div>
       <div class="dots">${p.colors.map((c,i)=>`<button class="sw-dot${i?'':' on'}" data-swatch="${c}" style="--c:${COL[c].h}" aria-label="Ver en color ${cname(c)}" title="${cname(c)}"></button>`).join('')}<span class="cn">${cname(p.colors[0])}${p.colors.length>1?` · ${p.colors.length} colores`:''}</span></div></div>
   </article>`;
 }
@@ -1096,7 +1108,7 @@ function product(){
     </div>
     <div class="info">
       <div class="new">${p.cat} · Verano 2026</div><h1>${p.name}</h1><div class="sub">Modelo ${p.id} · ${p.heelTxt}</div>
-      <div class="price">${eur(p.price)}</div>
+      <div class="price">${priceHtml(p)}</div>
       <div class="szh"><span>Selecciona tu talla</span><a class="szg" href="#tallas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v5h18v-5M7 19v-2M11 19v-3M15 19v-2M19 19v-3M6 9h12M6 9l2.5-2.5M6 9l2.5 2.5M18 9l-2.5-2.5M18 9l-2.5 2.5"/></svg>Guía de tallas</a></div>
       <div class="sizes" id="sizes" role="radiogroup" aria-label="Talla">${sizesFor(p).map(s=>`<button data-size="${s}" role="radio" aria-checked="${pdp.size===s}" class="${pdp.size===s?'on':''}">EU ${s}</button>`).join('')}</div>
       <div class="need" id="need"></div>
