@@ -1,0 +1,5 @@
+# Política de divulgación de vulnerabilidades de la web de Alba del Mar
+Contact: https://github.com/hectormartinezcabedo/alba-del-mar/security/advisories/new
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://hectormartinezcabedo.github.io/alba-del-mar/.well-known/security.txt
