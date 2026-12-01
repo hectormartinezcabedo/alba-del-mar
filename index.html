@@ -1280,17 +1280,12 @@ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp=(a,b,t)=>a+(b-a)*t, eo=t=>
 const RH_N=240, RH_NF=120, rh={p:0,f:0,vp:0,run:false,last:'',t:0,zoom:0,poster:null,mode:'video',frames:null,stall:0,noProg:0,lastVp:0,want:false};
 // velocidad máxima (1 = velocidad real); al subir rebobina más rápido
 const RH_FWD=2.0, RH_BACK=4;
-// móvil en vertical: vídeo grabado en vertical (no hay que recortar ni ampliar); ordenador u horizontal: el apaisado
-function rhVert(){ return !rhIsDesk() && innerHeight>innerWidth*1.05 }
-function rhSrc(){ const vert=rhVert(); if(rh.vert===vert&&rh.poster) return; rh.vert=vert; rh.frames=null; if(rh.mode==='frames') rh.mode='video';
-  rh.poster=new Image(); rh.poster.onload=()=>rh.last=''; rh.poster.src=vert?'vid/fv001.webp':'vid/f001.webp';
-  const v=$('#rhVideo'); if(v){ const want=vert?'vid/desfile-v.mp4':'vid/desfile.mp4'; if(v.getAttribute('src')!==want){ const t=v.currentTime||0; v.setAttribute('src',want); v.poster=rh.poster.src; if(t) v.addEventListener('loadedmetadata',()=>{try{v.currentTime=t}catch(e){}},{once:true}); try{v.load()}catch(e){} } } }
-function rhLoad(){ rhSrc() }
+function rhLoad(){ if(!rh.poster){rh.poster=new Image();rh.poster.src='vid/f001.webp';rh.poster.onload=()=>rh.last=''} }
 // plan B: secuencia ligera de imágenes, para móviles que no dejan reproducir el vídeo
 function rhUseFrames(){
   if(rh.mode==='frames') return; rh.mode='frames'; const v=$('#rhVideo'); if(v){try{v.pause()}catch(e){} rh.f=(v.currentTime/((v.duration)||10))*(RH_NF-1)||0}
   if(rh.frames) return; rh.frames=new Array(RH_NF);
-  const load=i=>new Promise(r=>{const im=new Image();im.onload=im.onerror=()=>{rh.frames[i]=im.naturalWidth?im:null;rh.last='';r()};im.src=rh.vert?`vid/v/v${String(i+1).padStart(3,'0')}.webp`:`vid/m${String(i+1).padStart(3,'0')}.webp`});
+  const load=i=>new Promise(r=>{const im=new Image();im.onload=im.onerror=()=>{rh.frames[i]=im.naturalWidth?im:null;rh.last='';r()};im.src=`vid/m${String(i+1).padStart(3,'0')}.webp`});
   const order=[];for(let i=0;i<RH_NF;i+=8)order.push(i);for(let i=0;i<RH_NF;i++)if(i%8)order.push(i);
   (async()=>{for(let k=0;k<order.length;k+=8) await Promise.all(order.slice(k,k+8).map(load))})();
 }
@@ -1310,7 +1305,7 @@ function rhResize(){const c=$('#rhCanvas');if(!c)return;const w=c.clientWidth||i
   // en vertical (móvil) se pinta a la resolución real de la pantalla; en horizontal basta con ~1,25 veces el vídeo: más no aporta nitidez y cuesta fluidez
   const dpr=portrait?Math.min(devicePixelRatio||1,3):Math.min(devicePixelRatio||1,1.5,1600/w);
   c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);rh.last=''}
-addEventListener('resize',()=>{rhResize(); if($('#rh')) rhSrc()});
+addEventListener('resize',rhResize);
 function rhDraw(P){
   const c=$('#rhCanvas'); if(!c||!c.width) return;
   const v=$('#rhVideo'), vp=rh.vp, zoom=1+.04*eo(rh.zoom);
@@ -1321,14 +1316,10 @@ function rhDraw(P){
   if(!im&&rh.poster&&rh.poster.complete&&rh.poster.naturalWidth){im=rh.poster;tag='p'}
   const key=tag+'|'+zoom.toFixed(3)+'|'+c.width+'|'+vp.toFixed(3);
   if(im && key!==rh.last){
-    rh.last=key; const x=c.getContext('2d'), W=c.width, H=c.height, ar=((im.videoHeight||im.naturalHeight||720)/(im.videoWidth||im.naturalWidth||1280)), portrait=H/W>1.05;
+    rh.last=key; const x=c.getContext('2d'), W=c.width, H=c.height, ar=720/1280, portrait=H/W>1.05;
     x.fillStyle='#0d2433'; x.fillRect(0,0,W,H);
     let iw,ih,ix,iy;
-    if(portrait&&ar>1){
-      // vídeo vertical en pantalla vertical: ocupa toda la pantalla sin bandas
-      iw=Math.max(W,H/ar); ih=iw*ar; ix=(W-iw)/2; iy=(H-ih)/2;
-    }
-    else if(portrait){
+    if(portrait){
       // en vertical el vídeo ocupa todo el alto (no se corta la cabeza de la modelo);
       // al final se aleja un poco y se centra en los zapatos para que se vean los dos enteros
       const cover=W*ar/H, f=lerp(cover,Math.max(cover,.44),eo(cl((vp-.72)/.28))), fx=lerp(.5,.565,eo(cl((vp-.55)/.45)));
@@ -1340,7 +1331,7 @@ function rhDraw(P){
     else {
       // en horizontal el vídeo se ve siempre entero de alto (no se corta la cabeza ni los pies);
       // si la pantalla es más ancha que el vídeo, los laterales se rellenan con la luz del fotograma muy difuminada (sin figuras, para que no parezca duplicado)
-      iw=ar>1?H/ar:Math.max(W,H/ar); ih=iw*ar; ix=(W-iw)/2; iy=lerp(0,H-ih,eo(cl((vp-.2)/.65)));
+      iw=Math.max(W,H/ar); ih=iw*ar; ix=(W-iw)/2; iy=lerp(0,H-ih,eo(cl((vp-.2)/.65)));
       if(iw<W-1){ try{ const t=rhDraw.t||(rhDraw.t=document.createElement('canvas')),u=rhDraw.u||(rhDraw.u=document.createElement('canvas')); t.width=12;t.height=Math.max(2,Math.round(12*ar)); u.width=48;u.height=Math.max(4,Math.round(48*ar)); const tc=t.getContext('2d'),uc=u.getContext('2d'); tc.drawImage(im,0,0,t.width,t.height); uc.imageSmoothingEnabled=true; uc.drawImage(t,0,0,u.width,u.height); x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high'; const bw=W*1.3,bh=Math.max(H*1.3,bw*ar); x.drawImage(u,(W-bw)/2,(H-bh)/2,bw,bh) }catch(e){} x.fillStyle='rgba(13,36,51,.72)'; x.fillRect(0,0,W,H) }
     }
     x.imageSmoothingEnabled=true; try{x.imageSmoothingQuality='high'}catch(e){}
