@@ -789,6 +789,26 @@ body.has-mcta .ctoast{bottom:calc(88px + env(safe-area-inset-bottom))}
 .btn.added{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff!important}
 .btn.added .ck{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-dasharray:24;stroke-dashoffset:24;animation:ckdraw .35s .05s var(--ease) forwards}
 @keyframes ckdraw{to{stroke-dashoffset:0}}
+/* selector de talla tipo rejilla (como Nike) */
+.szh{display:flex;justify-content:space-between;align-items:center;margin:6px 0 14px;font-size:15px;font-weight:500;color:var(--ink)}
+.szg{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--ink);text-decoration:none}
+.szg svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.szg:hover{color:var(--secondary)}
+.pdp .sizes,#sizes.sizes{grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:4px}
+#sizes.sizes button{height:54px;border:1px solid var(--line);border-radius:6px;font-size:15px;letter-spacing:.02em;background:#fff;color:var(--text)}
+#sizes.sizes button:hover{border-color:var(--ink)}
+#sizes.sizes button.on{background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+#sizes.sizes button.out{background:#f3f1ee;color:#b8b0a6;text-decoration:line-through;pointer-events:none}
+.szn{font-size:13.5px;line-height:1.55;color:var(--muted);margin:0 0 22px}
+.szn a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.need:empty{height:6px}
+.cta.cta2{flex-direction:column;gap:12px}
+.cta2 .btn.fill{height:58px;border-radius:999px;font-size:12px}
+.cta2 .fav{width:100%;height:58px;border-radius:999px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:transparent;transition:border-color .3s}
+.cta2 .fav:hover{border-color:var(--ink)}
+.cta2 .fav svg{width:20px;height:20px}
+.cta2 .fav .fv1,.cta2 .fav.on .fv0{display:none}
+.cta2 .fav.on .fv1{display:inline}
 </style>
 </head>
 <body>
@@ -1066,10 +1086,11 @@ function product(){
       <div class="price">${eur(p.price)}</div>
       <div class="lab">Color <span id="cName">${cname(c)} · ${cc.m}</span></div>
       <div class="sw">${p.colors.map(k=>`<button data-color="${k}" class="${k===c?'on':''}" style="background:${COL[k].h}" aria-label="${cname(k)}" title="${cname(k)}"></button>`).join('')}</div>
-      <div class="lab">Talla <span><button class="link" style="font-size:10px" data-toast="Si dudas entre dos tallas, escríbenos y te aconsejamos">Guía de tallas</button></span></div>
-      <div class="sizes" id="sizes">${sizesFor(p).map(s=>`<button data-size="${s}" class="${pdp.size===s?'on':''}">${s}</button>`).join('')}</div>
+      <div class="szh"><span>Selecciona tu talla</span><a class="szg" href="#tallas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v5h18v-5M7 19v-2M11 19v-3M15 19v-2M19 19v-3M6 9h12M6 9l2.5-2.5M6 9l2.5 2.5M18 9l-2.5-2.5M18 9l-2.5 2.5"/></svg>Guía de tallas</a></div>
+      <div class="sizes" id="sizes" role="radiogroup" aria-label="Talla">${sizesFor(p).map(s=>`<button data-size="${s}" role="radio" aria-checked="${pdp.size===s}" class="${pdp.size===s?'on':''}">EU ${s}</button>`).join('')}</div>
       <div class="need" id="need"></div>
-      <div class="cta"><button class="btn fill" id="add">${hasPrice(p)?'Añadir a la cesta':'Consultar disponibilidad'}</button><button class="heart ${wish.includes(p.id)?'on':''}" data-wish="${p.id}" aria-label="Añadir a la lista de deseos">${heartSvg}</button></div>
+      <p class="szn">¿Dudas entre dos tallas? Consulta la <a href="#tallas">guía de tallas</a>.</p>
+      <div class="cta cta2"><button class="btn fill" id="add">${hasPrice(p)?'Añadir a la cesta':'Consultar disponibilidad'}</button><button class="heart fav ${wish.includes(p.id)?'on':''}" data-wish="${p.id}" aria-label="Añadir a favoritos"><span class="fv0">Favorito</span><span class="fv1">En favoritos</span>${heartSvg}</button></div>
       <p class="ask">¿Dudas con la talla o el color? <a href="#contacto">Escríbenos</a> y te respondemos en menos de 24 h laborables. También puedes ver las <a href="#preguntas">preguntas frecuentes</a>.</p>
       <div class="acc">
         <details open><summary>Detalles del producto</summary><p>${p.name} de la colección Verano 2026. Material: <span id="cMat">${cc.m.toLowerCase()}</span>. Altura: ${p.heelTxt}. Disponible en ${p.colors.length} ${p.colors.length>1?'colores':'color'}: ${p.colors.map(cname).join(', ')}. Hecho en España.</p></details>
@@ -1541,7 +1562,7 @@ document.addEventListener('click',e=>{
   if(t.id==='fClear'){filters={cat:[],color:[],heel:[],sort:'rel'};fillFilters();fillGrid();return}
   if(el=c('[data-color]')){pdp.color=el.dataset.color;swapStage();return}
   if(el=c('[data-flip]')){pdp.flip=el.dataset.flip==='1';swapStage();return}
-  if(el=c('[data-size]')){pdp.size=+el.dataset.size;$$('#sizes button').forEach(b=>b.classList.toggle('on',b===el));$('#need').textContent='';return}
+  if(el=c('[data-size]')){pdp.size=+el.dataset.size;$$('#sizes button').forEach(b=>{b.classList.toggle('on',b===el);b.setAttribute('aria-checked',b===el)});$('#need').textContent='';return}
   if(c('#add,[data-add]')){ if(!pdp.size){const s=$('#sizes');s.scrollIntoView({block:'center',behavior:'smooth'});s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');$('#need').textContent='Elige una talla para continuar';return}
     if(!hasPrice(byId(pdp.id))){ const p=byId(pdp.id); rh.inq=`Hola, me interesa el modelo ${p.id} (${p.name}) en color ${cname(pdp.color)}, talla ${pdp.size}. ¿Está disponible y cuál es su precio?`; location.hash='contacto'; return }
     const l=cart.find(l=>l.id===pdp.id&&l.c===pdp.color&&l.s===pdp.size); l?l.q++:cart.push({id:pdp.id,c:pdp.color,s:pdp.size,q:1}); store.set('cart',cart); cartToast(); flyToCart(); if(!$('#stage').animate) badges(true); return}
