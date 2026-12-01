@@ -845,6 +845,18 @@ a.ptag:hover{border-color:var(--secondary)}
   .pdp .thumbs button{border-radius:10px;overflow:hidden}
   .pdp .thumbs .shoe{border-radius:0}
 }
+/* galería de fotos del color elegido: se desliza con el dedo */
+.gallery .stage .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.gallery .stage .track::-webkit-scrollbar{display:none}
+.gallery .stage .slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+.gdots{gap:6px}
+.gdots i{display:none}
+.gdots button{width:7px;height:7px;border-radius:4px;background:rgba(27,73,101,.25);padding:0;transition:width .35s var(--ease),background .35s}
+.gdots button.on{width:24px;background:var(--primary)}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.85);color:var(--primary);font-size:26px;line-height:1;display:grid;place-items:center;z-index:3;opacity:0;transition:opacity .3s;box-shadow:0 4px 14px rgba(13,36,51,.12)}
+.gnav.l{left:16px}.gnav.r{right:16px}
+.gallery:hover .gnav{opacity:1}
+@media (hover:none){.gnav{display:none}}
 </style>
 </head>
 <body>
@@ -1112,14 +1124,24 @@ function fillFilters(){
    <div class="f-group"><h4>Ordenar por</h4><div class="f-opts">${[['rel','Orden del catálogo'],['low','Tacón: más bajo primero'],['high','Tacón: más alto primero'],['colors','Más colores']].map(([v,l])=>opt('sort',v,l)).join('')}</div></div>`;
 }
 
+/* fotos de la ficha: la del catálogo y dos de detalle (vista de arriba y vista lateral).
+   Para añadir más fotos a un color: COL['226-0'].fotos=['fotos/226-0-a.webp', ...] */
+function galFor(k){const c=COL[k]; if(c.fotos&&c.fotos.length) return [c.img,...c.fotos]; const b=c.img.replace('cat/','cat/v/').replace('.webp',''); return [c.img,b+'-a.webp',b+'-b.webp']}
+const VIEWS=['','vista desde arriba','vista lateral'];
+function slidesHtml(p,k){return `<div class="track" id="track">${galFor(k).map((src,i)=>`<div class="slide"><img class="shoe photo" src="${src}" alt="${altFor(p,k)}${VIEWS[i]?' · '+VIEWS[i]:''}" loading="${i?'lazy':'eager'}" decoding="async" width="900" height="1200"></div>`).join('')}</div>`}
+function dotsHtml(k){const n=galFor(k).length; return n>1?Array.from({length:n},(_,i)=>`<button class="${i?'':'on'}" data-goto="${i}" aria-label="Foto ${i+1} de ${n}"></button>`).join(''):''}
+function slideNow(){const t=$('#track'); return t?Math.round(t.scrollLeft/(t.clientWidth||1)):0}
+function slideTo(i,smooth=true){const t=$('#track'); if(!t) return; const n=t.children.length; i=(i+n)%n; t.scrollTo({left:i*t.clientWidth,behavior:smooth?'smooth':'auto'})}
+document.addEventListener('scroll',e=>{ if(e.target&&e.target.id==='track'){const i=slideNow(); $$('#gdots button').forEach((d,j)=>d.classList.toggle('on',j===i))} },true);
 function product(){
   const p=byId(pdp.id), c=pdp.color, cc=COL[c];
   return `<section class="pdp">
     <div class="gcol"><div class="gallery" id="gallery" style="--tint:${shade(cc.h,.5)}">
       <div class="crumb">${bc([['Tienda','tienda'],[p.cat,p.cat.toLowerCase()],[p.name]])}</div>
       <div class="halo"></div>
-      <div class="stage" id="stage" style="view-transition-name:shoe">${shoe(p,c,{alt:altFor(p,c),eager:true})}</div>
-      ${p.colors.length>1?`<div class="gdots" aria-hidden="true">${p.colors.map(k=>`<i data-dot="${k}" class="${k===c?'on':''}"></i>`).join('')}</div>`:''}
+      <div class="stage" id="stage" style="view-transition-name:shoe">${slidesHtml(p,c)}</div>
+      <button class="gnav l" data-slide="-1" aria-label="Foto anterior">‹</button><button class="gnav r" data-slide="1" aria-label="Foto siguiente">›</button>
+      <div class="gdots" id="gdots">${dotsHtml(c)}</div>
     </div>
       ${p.colors.length>1?`<div class="thumbs" id="thumbs" role="group" aria-label="Colores disponibles">${p.colors.map(k=>`<button class="${k===c?'on':''}" data-color="${k}" aria-label="Ver en ${cname(k)}" title="${cname(k)}">${shoe(p,k,{alt:''})}</button>`).join('')}</div>`:''}
     </div>
@@ -1601,6 +1623,8 @@ document.addEventListener('click',e=>{
   if(el=c('[data-unf]')){const [k,v]=el.dataset.unf.split(':');filters[k]=filters[k].filter(x=>x!==v);fillFilters();fillGrid();return}
   if(el=c('[data-intro]')){const w=$('#intro'),o=w.classList.toggle('open');el.textContent=o?'Leer menos':'Leer más';el.setAttribute('aria-expanded',o);return}
   if(t.id==='fClear'){filters={cat:[],color:[],heel:[],sort:'rel'};fillFilters();fillGrid();return}
+  if(el=c('[data-goto]')){slideTo(+el.dataset.goto);return}
+  if(el=c('[data-slide]')){slideTo(slideNow()+(+el.dataset.slide));return}
   if(el=c('[data-color]')){pdp.color=el.dataset.color;swapStage();return}
   if(el=c('[data-flip]')){pdp.flip=el.dataset.flip==='1';swapStage();return}
   if(el=c('[data-size]')){pdp.size=+el.dataset.size;$$('#sizes button').forEach(b=>{b.classList.toggle('on',b===el);b.setAttribute('aria-checked',b===el)});$('#need').textContent='';return}
@@ -1612,19 +1636,12 @@ document.addEventListener('click',e=>{
   if(el=c('.card')){pendingCard=el.querySelector('.pic');const ci=+(el.dataset.ci||0),h='#p-'+el.dataset.id+(ci?'-c'+ci:''); if(location.hash===h){pendingCard=null}else location.hash=h; return}
 });
 function swapStage(){
-  const p=byId(pdp.id), st=$('#stage'), cc=COL[pdp.color]; st.innerHTML=shoe(p,pdp.color,{alt:altFor(p,pdp.color),eager:true}); st.classList.remove('swap');void st.offsetWidth;st.classList.add('swap');
+  const p=byId(pdp.id), st=$('#stage'), cc=COL[pdp.color]; st.innerHTML=slidesHtml(p,pdp.color); const gd=$('#gdots'); if(gd) gd.innerHTML=dotsHtml(pdp.color); st.classList.remove('swap');void st.offsetWidth;st.classList.add('swap');
   $('#gallery').style.setProperty('--tint',shade(cc.h,.5));
   $$('.sw button,.thumbs button').forEach(b=>b.classList.toggle('on',b.dataset.color===pdp.color));
-  $$('.gdots i').forEach(d=>d.classList.toggle('on',d.dataset.dot===pdp.color));
   const tr=$('#thumbs'), tb=tr&&tr.querySelector('button.on'); if(tb){const l=tb.offsetLeft-tr.offsetLeft, r=l+tb.offsetWidth; if(l<tr.scrollLeft||r>tr.scrollLeft+tr.clientWidth) tr.scrollTo({left:l-(tr.clientWidth-tb.offsetWidth)/2,behavior:'smooth'})}
   const cn=$('#cName'); if(cn) cn.textContent=cname(pdp.color)+' · '+cc.m; const m=$('#cMat'); if(m) m.textContent=cc.m.toLowerCase();
 }
-/* deslizar la foto grande para cambiar de color */
-let gx=null,gy=null;
-addEventListener('touchstart',e=>{const g=e.target.closest&&e.target.closest('#gallery'); if(g){gx=e.touches[0].clientX;gy=e.touches[0].clientY}else gx=null},{passive:true});
-addEventListener('touchend',e=>{ if(gx===null) return; const dx=e.changedTouches[0].clientX-gx, dy=e.changedTouches[0].clientY-gy; gx=null;
-  if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.3) return; const p=byId(pdp.id); if(!p||p.colors.length<2) return;
-  const i=p.colors.indexOf(pdp.color), n=(i+(dx<0?1:-1)+p.colors.length)%p.colors.length; pdp.color=p.colors[n]; swapStage() },{passive:true});
 document.addEventListener('submit',e=>{e.preventDefault(); if(e.target.id==='contact'){location.hash='gracias';return} if(e.target.id==='news'){$('#newsOk').textContent='¡Gracias! (demo: no se ha enviado nada)';e.target.reset()}});
 
 /* barra de avisos rotatoria */
