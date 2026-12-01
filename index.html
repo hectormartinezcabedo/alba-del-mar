@@ -857,7 +857,17 @@ a.ptag:hover{border-color:var(--secondary)}
 .gnav.l{left:16px}.gnav.r{right:16px}
 .gallery:hover .gnav{opacity:1}
 @media (hover:none){.gnav{display:none}}
-.gallery .stage .slide img[src^="puesta/"]{mix-blend-mode:normal;border-radius:12px;object-fit:cover}
+/* galería a todo el ancho de la tarjeta: la foto puesta llena la tarjeta y no asoma la foto siguiente */
+.gallery .stage{position:absolute!important;inset:0;width:auto!important;margin:0;transform:none!important;mix-blend-mode:normal!important;animation:none!important}
+.gallery .stage .track{position:absolute;inset:0;gap:16px}
+.gallery .stage .slide{height:100%;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 50%,var(--tint,#e9dfd0) 0,var(--sand) 62%);isolation:isolate}
+.gallery .stage .slide img{width:min(54%,460px);height:auto;mix-blend-mode:multiply}
+.gallery .stage .slide img[src^="puesta/"]{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+.gallery.photo .crumb,.gallery.photo .crumb *{color:#fff!important;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.gallery.photo .gdots button{background:rgba(255,255,255,.55)}
+.gallery.photo .gdots button.on{background:#fff}
+.gallery.photo .halo{opacity:0}
+@media (max-width:900px){.gcol .gallery{aspect-ratio:3/4;min-height:0}.gallery .stage .slide img{width:70%}}
 </style>
 </head>
 <body>
@@ -1134,9 +1144,12 @@ function galFor(k){const c=COL[k]; if(c.fotos&&c.fotos.length) return [c.img,...
 function viewFor(k,i){const g=galFor(k)[i]||''; return g.startsWith('puesta/')?'puesto':g.endsWith('-a.webp')?'vista desde arriba':g.endsWith('-b.webp')?'vista lateral':''}
 function slidesHtml(p,k){return `<div class="track" id="track">${galFor(k).map((src,i)=>`<div class="slide"><img class="shoe photo" src="${src}" alt="${altFor(p,k)}${viewFor(k,i)?' · '+viewFor(k,i):''}" loading="${i?'lazy':'eager'}" decoding="async" width="900" height="1200"></div>`).join('')}</div>`}
 function dotsHtml(k){const n=galFor(k).length; return n>1?Array.from({length:n},(_,i)=>`<button class="${i?'':'on'}" data-goto="${i}" aria-label="Foto ${i+1} de ${n}"></button>`).join(''):''}
-function slideNow(){const t=$('#track'); return t?Math.round(t.scrollLeft/(t.clientWidth||1)):0}
-function slideTo(i,smooth=true){const t=$('#track'); if(!t) return; const n=t.children.length; i=(i+n)%n; t.scrollTo({left:i*t.clientWidth,behavior:smooth?'smooth':'auto'})}
-document.addEventListener('scroll',e=>{ if(e.target&&e.target.id==='track'){const i=slideNow(); $$('#gdots button').forEach((d,j)=>d.classList.toggle('on',j===i))} },true);
+function slideStep(t){const c=t.children; return c.length>1?c[1].offsetLeft-c[0].offsetLeft:(t.clientWidth||1)}
+function slideNow(){const t=$('#track'); return t?Math.round(t.scrollLeft/slideStep(t)):0}
+function slideTo(i,smooth=true){const t=$('#track'); if(!t) return; const n=t.children.length; i=(i+n)%n; t.scrollTo({left:i*slideStep(t),behavior:smooth?'smooth':'auto'})}
+function slideMark(){const t=$('#track'); if(!t) return; const i=slideNow(); $$('#gdots button').forEach((d,j)=>d.classList.toggle('on',j===i));
+  const im=t.children[i]&&t.children[i].querySelector('img'), g=$('#gallery'); if(g) g.classList.toggle('photo',!!(im&&im.getAttribute('src').startsWith('puesta/')))}
+document.addEventListener('scroll',e=>{ if(e.target&&e.target.id==='track') slideMark() },true);
 function product(){
   const p=byId(pdp.id), c=pdp.color, cc=COL[c];
   return `<section class="pdp">
@@ -1640,7 +1653,7 @@ document.addEventListener('click',e=>{
   if(el=c('.card')){pendingCard=el.querySelector('.pic');const ci=+(el.dataset.ci||0),h='#p-'+el.dataset.id+(ci?'-c'+ci:''); if(location.hash===h){pendingCard=null}else location.hash=h; return}
 });
 function swapStage(){
-  const p=byId(pdp.id), st=$('#stage'), cc=COL[pdp.color]; st.innerHTML=slidesHtml(p,pdp.color); const gd=$('#gdots'); if(gd) gd.innerHTML=dotsHtml(pdp.color); st.classList.remove('swap');void st.offsetWidth;st.classList.add('swap');
+  const p=byId(pdp.id), st=$('#stage'), cc=COL[pdp.color]; st.innerHTML=slidesHtml(p,pdp.color); const gd=$('#gdots'); if(gd) gd.innerHTML=dotsHtml(pdp.color); slideMark(); st.classList.remove('swap');void st.offsetWidth;st.classList.add('swap');
   $('#gallery').style.setProperty('--tint',shade(cc.h,.5));
   $$('.sw button,.thumbs button').forEach(b=>b.classList.toggle('on',b.dataset.color===pdp.color));
   const tr=$('#thumbs'), tb=tr&&tr.querySelector('button.on'); if(tb){const l=tb.offsetLeft-tr.offsetLeft, r=l+tb.offsetWidth; if(l<tr.scrollLeft||r>tr.scrollLeft+tr.clientWidth) tr.scrollTo({left:l-(tr.clientWidth-tb.offsetWidth)/2,behavior:'smooth'})}
