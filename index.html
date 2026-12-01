@@ -857,6 +857,7 @@ a.ptag:hover{border-color:var(--secondary)}
 .gnav.l{left:16px}.gnav.r{right:16px}
 .gallery:hover .gnav{opacity:1}
 @media (hover:none){.gnav{display:none}}
+.gallery .stage .slide img[src^="puesta/"]{mix-blend-mode:normal;border-radius:12px;object-fit:cover}
 </style>
 </head>
 <body>
@@ -1126,9 +1127,12 @@ function fillFilters(){
 
 /* fotos de la ficha: la del catálogo y dos de detalle (vista de arriba y vista lateral).
    Para añadir más fotos a un color: COL['226-0'].fotos=['fotos/226-0-a.webp', ...] */
-function galFor(k){const c=COL[k]; if(c.fotos&&c.fotos.length) return [c.img,...c.fotos]; const b=c.img.replace('cat/','cat/v/').replace('.webp',''); return [c.img,b+'-a.webp',b+'-b.webp']}
-const VIEWS=['','vista desde arriba','vista lateral'];
-function slidesHtml(p,k){return `<div class="track" id="track">${galFor(k).map((src,i)=>`<div class="slide"><img class="shoe photo" src="${src}" alt="${altFor(p,k)}${VIEWS[i]?' · '+VIEWS[i]:''}" loading="${i?'lazy':'eager'}" decoding="async" width="900" height="1200"></div>`).join('')}</div>`}
+// colores que ya tienen foto puesta (carpeta puesta/, nombre = referencia del color)
+const PUESTA=new Set(['226-0','9000-0','9000-1','9002-0']);
+function galFor(k){const c=COL[k]; if(c.fotos&&c.fotos.length) return [c.img,...c.fotos]; const b=c.img.replace('cat/','cat/v/').replace('.webp','');
+  return [c.img,...(PUESTA.has(k)?[`puesta/${k}.webp`]:[]),b+'-a.webp',b+'-b.webp']}
+function viewFor(k,i){const g=galFor(k)[i]||''; return g.startsWith('puesta/')?'puesto':g.endsWith('-a.webp')?'vista desde arriba':g.endsWith('-b.webp')?'vista lateral':''}
+function slidesHtml(p,k){return `<div class="track" id="track">${galFor(k).map((src,i)=>`<div class="slide"><img class="shoe photo" src="${src}" alt="${altFor(p,k)}${viewFor(k,i)?' · '+viewFor(k,i):''}" loading="${i?'lazy':'eager'}" decoding="async" width="900" height="1200"></div>`).join('')}</div>`}
 function dotsHtml(k){const n=galFor(k).length; return n>1?Array.from({length:n},(_,i)=>`<button class="${i?'':'on'}" data-goto="${i}" aria-label="Foto ${i+1} de ${n}"></button>`).join(''):''}
 function slideNow(){const t=$('#track'); return t?Math.round(t.scrollLeft/(t.clientWidth||1)):0}
 function slideTo(i,smooth=true){const t=$('#track'); if(!t) return; const n=t.children.length; i=(i+n)%n; t.scrollTo({left:i*t.clientWidth,behavior:smooth?'smooth':'auto'})}
