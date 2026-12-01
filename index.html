@@ -809,6 +809,17 @@ body.has-mcta .ctoast{bottom:calc(88px + env(safe-area-inset-bottom))}
 .cta2 .fav svg{width:20px;height:20px}
 .cta2 .fav .fv1,.cta2 .fav.on .fv0{display:none}
 .cta2 .fav.on .fv1{display:inline}
+
+/* ficha: todos los colores en fila, justo debajo de la foto grande */
+.gcol{display:flex;flex-direction:column;min-width:0}
+.gcol .gallery{flex:1}
+.pdp .thumbs{position:static;max-width:none;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:8px 0 0;background:var(--paper)}
+.pdp .thumbs::-webkit-scrollbar{display:none}
+.pdp .thumbs button{flex:0 0 120px;width:auto;height:auto;aspect-ratio:1;background:var(--sand);border:1.5px solid transparent;display:grid;place-items:center;scroll-snap-align:start;transition:border-color .25s,background .25s}
+.pdp .thumbs button:hover{background:var(--sand2)}
+.pdp .thumbs button.on{border-color:var(--primary)}
+.pdp .thumbs .shoe{width:78%}
+@media (max-width:900px){.pdp .thumbs{gap:6px;padding:6px 0 0}.pdp .thumbs button{flex:0 0 calc((100% - 12px)/3.25)}}
 </style>
 </head>
 <body>
@@ -1075,11 +1086,12 @@ function fillFilters(){
 function product(){
   const p=byId(pdp.id), c=pdp.color, cc=COL[c];
   return `<section class="pdp">
-    <div class="gallery" id="gallery" style="--tint:${shade(cc.h,.5)}">
+    <div class="gcol"><div class="gallery" id="gallery" style="--tint:${shade(cc.h,.5)}">
       <div class="crumb">${bc([['Tienda','tienda'],[p.cat,p.cat.toLowerCase()],[p.name]])}</div>
       <div class="halo"></div>
       <div class="stage" id="stage" style="view-transition-name:shoe">${shoe(p,c,{alt:altFor(p,c),eager:true})}</div>
-      ${p.colors.length>1?`<div class="thumbs">${p.colors.map(k=>`<button class="${k===c?'on':''}" data-color="${k}" aria-label="Ver en ${cname(k)}">${shoe(p,k,{alt:''})}</button>`).join('')}</div>`:''}
+    </div>
+      ${p.colors.length>1?`<div class="thumbs" id="thumbs" role="group" aria-label="Colores disponibles">${p.colors.map(k=>`<button class="${k===c?'on':''}" data-color="${k}" aria-label="Ver en ${cname(k)}" title="${cname(k)}">${shoe(p,k,{alt:''})}</button>`).join('')}</div>`:''}
     </div>
     <div class="info">
       <div class="new">${p.cat} · Verano 2026</div><h1>${p.name}</h1><div class="sub">Modelo ${p.id} · ${p.heelTxt}</div>
@@ -1574,6 +1586,7 @@ function swapStage(){
   const p=byId(pdp.id), st=$('#stage'), cc=COL[pdp.color]; st.innerHTML=shoe(p,pdp.color,{alt:altFor(p,pdp.color),eager:true}); st.classList.remove('swap');void st.offsetWidth;st.classList.add('swap');
   $('#gallery').style.setProperty('--tint',shade(cc.h,.5));
   $$('.sw button,.thumbs button').forEach(b=>b.classList.toggle('on',b.dataset.color===pdp.color));
+  const tr=$('#thumbs'), tb=tr&&tr.querySelector('button.on'); if(tb){const l=tb.offsetLeft-tr.offsetLeft, r=l+tb.offsetWidth; if(l<tr.scrollLeft||r>tr.scrollLeft+tr.clientWidth) tr.scrollTo({left:l-(tr.clientWidth-tb.offsetWidth)/2,behavior:'smooth'})}
   $('#cName').textContent=cname(pdp.color)+' · '+cc.m; const m=$('#cMat'); if(m) m.textContent=cc.m.toLowerCase();
 }
 document.addEventListener('submit',e=>{e.preventDefault(); if(e.target.id==='contact'){location.hash='gracias';return} if(e.target.id==='news'){$('#newsOk').textContent='¡Gracias! (demo: no se ha enviado nada)';e.target.reset()}});
