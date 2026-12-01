@@ -1096,8 +1096,6 @@ function product(){
     <div class="info">
       <div class="new">${p.cat} · Verano 2026</div><h1>${p.name}</h1><div class="sub">Modelo ${p.id} · ${p.heelTxt}</div>
       <div class="price">${eur(p.price)}</div>
-      <div class="lab">Color <span id="cName">${cname(c)} · ${cc.m}</span></div>
-      <div class="sw">${p.colors.map(k=>`<button data-color="${k}" class="${k===c?'on':''}" style="background:${COL[k].h}" aria-label="${cname(k)}" title="${cname(k)}"></button>`).join('')}</div>
       <div class="szh"><span>Selecciona tu talla</span><a class="szg" href="#tallas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v5h18v-5M7 19v-2M11 19v-3M15 19v-2M19 19v-3M6 9h12M6 9l2.5-2.5M6 9l2.5 2.5M18 9l-2.5-2.5M18 9l-2.5 2.5"/></svg>Guía de tallas</a></div>
       <div class="sizes" id="sizes" role="radiogroup" aria-label="Talla">${sizesFor(p).map(s=>`<button data-size="${s}" role="radio" aria-checked="${pdp.size===s}" class="${pdp.size===s?'on':''}">EU ${s}</button>`).join('')}</div>
       <div class="need" id="need"></div>
@@ -1587,7 +1585,7 @@ function swapStage(){
   $('#gallery').style.setProperty('--tint',shade(cc.h,.5));
   $$('.sw button,.thumbs button').forEach(b=>b.classList.toggle('on',b.dataset.color===pdp.color));
   const tr=$('#thumbs'), tb=tr&&tr.querySelector('button.on'); if(tb){const l=tb.offsetLeft-tr.offsetLeft, r=l+tb.offsetWidth; if(l<tr.scrollLeft||r>tr.scrollLeft+tr.clientWidth) tr.scrollTo({left:l-(tr.clientWidth-tb.offsetWidth)/2,behavior:'smooth'})}
-  $('#cName').textContent=cname(pdp.color)+' · '+cc.m; const m=$('#cMat'); if(m) m.textContent=cc.m.toLowerCase();
+  const cn=$('#cName'); if(cn) cn.textContent=cname(pdp.color)+' · '+cc.m; const m=$('#cMat'); if(m) m.textContent=cc.m.toLowerCase();
 }
 document.addEventListener('submit',e=>{e.preventDefault(); if(e.target.id==='contact'){location.hash='gracias';return} if(e.target.id==='news'){$('#newsOk').textContent='¡Gracias! (demo: no se ha enviado nada)';e.target.reset()}});
 
