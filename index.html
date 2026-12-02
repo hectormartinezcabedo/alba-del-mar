@@ -1540,9 +1540,9 @@ function rhTickInner(ms){
   rh.f2=rh.vp; rh.fDisp=rh.vp*(RH_N-1);
   // al terminar: acercamiento suave y aparece la ficha del zapato
   const zt=rh.vp>=.994?cl((rh.p-.8)/.12):0; rh.zoom= rh.seen?1 : rh.zoom+(zt-rh.zoom)*Math.min(1,dt*4);
-  if(!rh.done && rh.vp>=.994 && rh.zoom>.6){ rh.done=true; try{localStorage.setItem('alba-desfile','visto')}catch(e){} onScroll() }
+  if(!rh.done && rh.vp>=.994 && rh.zoom>.6){ rh.done=true; rh.watched=true; onScroll() }
   // desfile ya visto: al salir de la portada se queda "plegada" (solo el zapato parado con su ficha) sin que la página salte
-  if(rh.done && !rh.seen && rh.vp>=.994 && scrollY>el.offsetTop+el.offsetHeight-innerHeight*.2){ const h0=el.offsetHeight; rh.seen=true; el.classList.add('seen'); rhResize(); rh.vy=null; rhJump(scrollY-(h0-el.offsetHeight)); onScroll() }
+  if(rh.done && !rh.seen && rh.vp>=.994 && scrollY>el.offsetTop+el.offsetHeight-innerHeight*.2) rhCollapse()
   // seguridad: si nada avanza durante 4 s, se desbloquea para no dejar a nadie atrapado
   rh.noProg = (tp0>rh.vp+.05 && rh.vp-rh.lastVp<.0005) ? rh.noProg+dt : 0; rh.lastVp=rh.vp;
   if(!rh.done && rh.noProg>4){ rh.done=true; onScroll() }
@@ -1557,6 +1557,8 @@ function rhUnlockMedia(){ const v=$('#rhVideo'); if(!v||rh.mode!=='video'||rh.un
   v.muted=true; const pr=v.play(); if(pr&&pr.then) pr.then(()=>{ if(!rh.want) v.pause() }).catch(()=>{ rh.unlocked=false }) }
 if(!window.__rhMedia){ window.__rhMedia=true; ['touchend','click','keydown','pointerdown'].forEach(ev=>addEventListener(ev,rhUnlockMedia,{passive:true})) }
 /* ---- bloqueo: no se puede bajar del hero hasta ver toda la animación ---- */
+// pliega la portada: queda solo el zapato parado con su ficha (sin que la página salte)
+function rhCollapse(){ const el=$('#rh'); if(!el||rh.seen) return; const h0=el.offsetHeight, top=el.offsetTop+el.offsetHeight; rh.seen=true; rh.done=true; rh.zoom=1; rh.p=1; el.classList.add('seen'); rhResize(); rh.vy=null; if(scrollY>=top-innerHeight) rhJump(Math.max(0,scrollY-(h0-el.offsetHeight))); onScroll() }
 function rhLockY(){const el=$('#rh'); return el?el.offsetTop+el.offsetHeight-innerHeight:null}
 function rhLocked(){ if(rh.done) return false; const ly=rhLockY(); return ly!==null && scrollY>=ly-2 }
 function rhNudge(){const b=$('#rhHold'); if(!b) return; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on')}
@@ -1581,7 +1583,7 @@ if(!window.__rhLock){ window.__rhLock=true;
 }
 function rhStart(){ if(!$('#rh')) return; rhLoad(); rhResize(); rh.f=rh.p=rh.vp=rh.lastVp=0; rh.ts=undefined; rh.rate=0; rh.vy=null; rh.zoom=0; rh.stall=rh.noProg=0; rh.unlocked=false; if(rhIsDesk()) rhUseSeq(); else if(rh.mode!=='frames') rh.mode='video'; const v0=$('#rhVideo'); if(v0&&rh.mode!=='seq'){v0.muted=true; v0.preload='auto'; v0.addEventListener('loadeddata',()=>rh.last='',{once:true}); v0.addEventListener('error',()=>rhUseFrames(),{once:true}); try{v0.load()}catch(e){}} rh.t=0; rh.last=''; rh.done=false;
   // si ya se vio el desfile, la portada sale directamente con el zapato parado y su ficha, sin obligar a verlo otra vez
-  let seen=false; try{seen=localStorage.getItem('alba-desfile')==='visto'}catch(e){} rh.seen=seen; $('#rh').classList.toggle('seen',seen); rhResize();
+  let seen=!!rh.watched; rh.seen=seen; $('#rh').classList.toggle('seen',seen); rhResize();
   if(seen){ rh.done=true; rh.zoom=1; rh.p=1; if(rh.mode==='seq') rh.f=RH_SN-1; if(rh.mode==='frames') rh.f=RH_NF-1; const vv=$('#rhVideo'); if(vv&&rh.mode==='video'){const end=()=>{try{vv.pause();vv.currentTime=Math.max(0,(vv.duration||10)-.05)}catch(e){}}; if(vv.readyState>=1) end(); else vv.addEventListener('loadedmetadata',end,{once:true})} }
   if(!rh.run){rh.run=true;requestAnimationFrame(rhTick)} }
 
@@ -1704,7 +1706,8 @@ let ai=0;setInterval(()=>{const s=$$('#announce .msg'),prev=s[ai];prev.classList
 
 /* ================= PIE: redes (enlaces pendientes) y volver arriba ================= */
 document.addEventListener('click',e=>{const b=e.target.closest('[data-soon]'); if(b){e.preventDefault();toast(`Enlace de ${b.dataset.soon} pendiente: falta la dirección de la cuenta`)}
-  if(e.target.closest('#totop')) scrollTo({top:0,behavior:'smooth'})});
+  if(e.target.closest('#totop')){ if(rh.watched) rhCollapse(); scrollTo({top:0,behavior:'smooth'}) }
+  const lg=e.target.closest('#header .logo'); if(lg && (location.hash===''||location.hash==='#inicio') && $('#rh')){ e.preventDefault(); if(rh.watched) rhCollapse(); scrollTo({top:0,behavior:'smooth'}) } });
 addEventListener('scroll',()=>{const t=$('#totop'); if(t) t.classList.toggle('on',scrollY>innerHeight*1.2)},{passive:true});
 /* ================= COOKIES: hay que contestar antes de usar la web ================= */
 function cookieMode(){const open=$('#cookie').classList.contains('on'),soft=open&&location.hash==='#privacidad',hard=open&&!soft;
