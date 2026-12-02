@@ -871,6 +871,23 @@ a.ptag:hover{border-color:var(--secondary)}
 .gallery.photo .gdots button.on{background:#fff}
 .gallery.photo .halo{opacity:0}
 @media (max-width:900px){.gcol .gallery{aspect-ratio:3/4;min-height:0}.gallery .stage .slide img{width:70%}}
+/* aviso para bajar en la portada */
+.rh-cue{position:absolute;left:50%;bottom:calc(var(--bars-h) + 40px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;pointer-events:none;z-index:3;text-shadow:0 2px 12px rgba(0,0,0,.5);animation:fadeUp 1s 1.6s var(--ease) both}
+.rh-cue span{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;white-space:nowrap}
+.rh-cue .mouse{width:24px;height:38px;border:1.8px solid #fff;border-radius:14px;position:relative;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.rh-cue .mouse i{position:absolute;left:50%;top:7px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:cueWheel 1.8s ease-in-out infinite}
+.rh-cue .chev{width:12px;height:12px;border-right:1.8px solid #fff;border-bottom:1.8px solid #fff;transform:rotate(45deg);margin-top:-4px;animation:cueChev 1.8s ease-in-out infinite}
+@keyframes cueWheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+@keyframes cueChev{0%,100%{transform:translateY(0) rotate(45deg);opacity:.5}50%{transform:translateY(6px) rotate(45deg);opacity:1}}
+/* al cargar, la portada empieza debajo de las barras: los textos de abajo se suben esa altura para que se vean */
+@media (min-width:901px){.rh-copy1{bottom:calc(var(--bars-h) + 7% + 60px)}.rh-cta{bottom:calc(var(--bars-h) + 7%)}}
+@media (max-width:900px){
+  .rh-cue{bottom:calc(var(--bars-h) + 84px + env(safe-area-inset-bottom))}
+  .rh-cue .mouse{display:none}
+  .rh-cue .chev{width:14px;height:14px;margin-top:0}
+  .rh-copy1{bottom:calc(var(--bars-h) + 150px + env(safe-area-inset-bottom))!important}
+}
+@media (prefers-reduced-motion:reduce){.rh-cue *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1031,6 +1048,7 @@ function home(){
      <div class="row"><a class="btn fill" href="#p-350-c1">Ver el modelo</a><a class="btn light" href="#tienda">Toda la colección</a></div>
     </div>
     <div class="rh-bar" id="rhBar"></div>
+    <div class="rh-cue" id="rhCue" aria-hidden="true"><span>Desliza hacia abajo</span><b class="mouse"><i></i></b><b class="chev"></b></div>
     <div class="rh-hold" id="rhHold">Un momento: termina el desfile</div>
    </div>
   </section>
@@ -1459,6 +1477,7 @@ function rhDraw(P){
     if(txt>0&&portrait){const g=x.createLinearGradient(0,0,0,H*.5);g.addColorStop(0,`rgba(13,36,51,${(.6*txt).toFixed(3)})`);g.addColorStop(1,'rgba(13,36,51,0)');x.fillStyle=g;x.fillRect(0,0,W,H*.5)}
   }
   const c1=cl(1-(vp-.08)/.12); $('#rhCopy1').style.opacity=c1.toFixed(3); $('#rhCopy1').style.transform=`translateY(${((1-c1)*-24).toFixed(1)}px)`;
+  const cue=$('#rhCue'); if(cue){const o=cl(1-rh.p/.035); cue.style.opacity=o.toFixed(3); cue.style.visibility=o>0?'visible':'hidden'}
   $('#rhCta').style.opacity=c1.toFixed(3); $('#rhCta').style.pointerEvents=c1>.5?'auto':'none';
   $('#rhCopy2').classList.toggle('show',rh.zoom>.25);
   $('#rhBar').style.width=(vp*100).toFixed(2)+'%';
