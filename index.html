@@ -1167,7 +1167,7 @@ function fillFilters(){
 /* fotos de la ficha: la del catálogo y dos de detalle (vista de arriba y vista lateral).
    Para añadir más fotos a un color: COL['226-0'].fotos=['fotos/226-0-a.webp', ...] */
 // colores que ya tienen foto puesta (carpeta puesta/, nombre = referencia del color)
-const PUESTA=new Set(['226-0','9000-0','9000-1','9002-0']);
+const PUESTA=new Set(['226-0','9000-0','9000-1','9002-0','9002-1','9002-2']);
 function galFor(k){const c=COL[k]; if(c.fotos&&c.fotos.length) return [c.img,...c.fotos]; const b=c.img.replace('cat/','cat/v/').replace('.webp','');
   return [c.img,...(PUESTA.has(k)?[`puesta/${k}.webp`]:[]),b+'-a.webp',b+'-b.webp']}
 function viewFor(k,i){const g=galFor(k)[i]||''; return g.startsWith('puesta/')?'puesto':g.endsWith('-a.webp')?'vista desde arriba':g.endsWith('-b.webp')?'vista lateral':''}
