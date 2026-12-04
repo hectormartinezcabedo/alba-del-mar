@@ -927,6 +927,8 @@ a.ptag:hover{border-color:var(--secondary)}
 .pack .sc-btn{background:transparent;color:#fff;border:1px solid #fff;padding:12px 34px;font-size:11px;letter-spacing:.22em;margin-top:18px}
 .pack .stack-card:hover .sc-btn{background:#fff;color:var(--primary)}
 @media (max-width:900px){.pack{grid-template-columns:1fr;gap:5vw;padding:5vw 5vw 10vw}.pack .stack-card{aspect-ratio:auto;height:auto;max-height:none}.pack .stack-card:first-child{aspect-ratio:1/1}.pack .stack-card:last-child{aspect-ratio:4/5}.pack .sc-txt h2{font-size:clamp(28px,9vw,40px)}}
+.rail-btn{transition:all .3s var(--ease),opacity .3s,visibility .3s}
+.rail-btn.off{opacity:0;visibility:hidden;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1438,7 +1440,7 @@ function render(){
   const m=$('#mcta'), hide=v==='shop'||v==='gracias';
   m.innerHTML= p?`<button class="btn fill" data-add>${hasPrice(p)?'Añadir a la cesta · '+eur(p.price):'Consultar disponibilidad'}</button>`: v==='contacto'?`<a class="btn fill" href="tel:900000000">Llamar · 900 000 000</a>`:`<a class="btn fill" href="#tienda">Comprar la colección</a>`;
   m.classList.toggle('on',!hide); document.body.classList.toggle('has-mcta',!hide);
-  window.scrollTo(0,0); if(rh.goSec){const g=document.getElementById(rh.goSec);rh.goSec=null;if(g)setTimeout(()=>scrollTo({top:g.getBoundingClientRect().top+scrollY-barsH()-20,behavior:'smooth'}),350)} onScroll(); observe(); closeAll(); pageview(); if(v==='contacto'&&rh.inq){const ta=$('textarea[name=mensaje]'); if(ta){ta.value=rh.inq; toast('Hemos preparado tu consulta: completa tus datos y envíala')} rh.inq=null} if(v==='home') rhStart();
+  window.scrollTo(0,0); if(rh.goSec){const g=document.getElementById(rh.goSec);rh.goSec=null;if(g)setTimeout(()=>scrollTo({top:g.getBoundingClientRect().top+scrollY-barsH()-20,behavior:'smooth'}),350)} onScroll(); observe(); closeAll(); railArrows(); setTimeout(railArrows,600); pageview(); if(v==='contacto'&&rh.inq){const ta=$('textarea[name=mensaje]'); if(ta){ta.value=rh.inq; toast('Hemos preparado tu consulta: completa tus datos y envíala')} rh.inq=null} if(v==='home') rhStart();
 }
 function go(fromCard){
   if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
@@ -1697,6 +1699,12 @@ function cardColor(btn){
   const pre=new Image(); pre.onload=()=>{ img.classList.add('swapping'); setTimeout(()=>{img.src=cc.img; img.alt=altFor(p,key); img.classList.remove('swapping')},140) }; pre.src=cc.img;
 }
 document.addEventListener('mouseover',e=>{ const b=e.target.closest&&e.target.closest('[data-swatch]'); if(b&&matchMedia('(hover:hover)').matches) cardColor(b) });
+
+/* ================= CARRUSEL: sin flecha atrás en el primero ni flecha adelante en el último ================= */
+function railArrows(){ $$('.rail-wrap').forEach(w=>{ const r=w.querySelector('.rail'); if(!r) return; const end=r.scrollWidth-r.clientWidth;
+  const l=w.querySelector('.rail-btn.l'), rr=w.querySelector('.rail-btn.r'); if(l) l.classList.toggle('off',r.scrollLeft<=4); if(rr) rr.classList.toggle('off',r.scrollLeft>=end-4) }) }
+document.addEventListener('scroll',e=>{ if(e.target&&e.target.classList&&e.target.classList.contains('rail')) railArrows() },true);
+addEventListener('resize',railArrows);
 
 /* ================= CLICS ================= */
 document.addEventListener('click',e=>{
