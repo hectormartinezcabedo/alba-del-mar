@@ -940,6 +940,8 @@ a.ptag:hover{border-color:var(--secondary)}
   .rev-grid::-webkit-scrollbar{display:none}
   .rev-grid .rev{flex:0 0 80%;scroll-snap-align:start;min-height:240px}
 }
+/* 5 reseñas: en ordenador también en fila deslizable (se ven 3 y media) */
+@media (min-width:901px){.rev-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:18px}.rev-grid::-webkit-scrollbar{display:none}.rev-grid .rev{flex:0 0 calc((100% - 54px)/3.4);scroll-snap-align:start}}
 </style>
 </head>
 <body>
@@ -1276,7 +1278,7 @@ const FAQ=[
 const faqHtml=()=>`<div class="faq reveal">${FAQ.map(([q,a],i)=>`<details ${i===0?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
 const promise=()=>`<section class="promise reveal"><span class="pulse"></span><b>Te respondemos en ${RESP}</b><a class="btn light" style="height:40px" href="#contacto">Escríbenos</a></section>`;
 const reviews=()=>`<section class="sec" style="background:var(--sand)"><div class="sec-head reveal"><span class="eyebrow">Opiniones</span><h2>Lo que dicen nuestros clientes</h2></div>
-  <div class="rev-grid">${[0,1,2].map(i=>`<div class="rev reveal" style="--d:${i*.1}s"><span class="ph">Pendiente · reseña real</span><div class="stars" aria-hidden="true">☆☆☆☆☆</div><p>Aquí aparecerá la opinión de un cliente real, con su valoración.</p><small>Nombre del cliente · modelo comprado · fecha</small></div>`).join('')}</div>
+  <div class="rev-grid">${[0,1,2,3,4].map(i=>`<div class="rev reveal" style="--d:${i*.1}s"><span class="ph">Pendiente · reseña real</span><div class="stars" aria-hidden="true">☆☆☆☆☆</div><p>Aquí aparecerá la opinión de un cliente real, con su valoración.</p><small>Nombre del cliente · modelo comprado · fecha</small></div>`).join('')}</div>
   <p class="note">Este bloque se conecta a las reseñas verificadas de tu tienda (Shopify o Google). No mostramos opiniones inventadas.</p></section>`;
 
 function contacto(){return pageHead('Contacto','¿Dudas con una talla, un pedido o un cambio? Escríbenos o ven a vernos a la tienda taller.',[['Contacto']])+`
