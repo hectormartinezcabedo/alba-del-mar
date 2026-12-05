@@ -898,6 +898,12 @@ a.ptag:hover{border-color:var(--secondary)}
 .rh.seen .rh-bar,.rh.seen .rh-cue,.rh.seen .rh-copy1,.rh.seen .rh-cta,.rh.seen .rh-hold{display:none}
 .rail-btn{transition:all .3s var(--ease),opacity .3s,visibility .3s}
 .rail-btn.off{opacity:0;visibility:hidden;pointer-events:none}
+/* reseñas en el móvil: una al lado de la otra, deslizando de lado */
+@media (max-width:900px){
+  .rev-grid{display:flex!important;gap:14px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px 6px;scroll-padding:0 16px}
+  .rev-grid::-webkit-scrollbar{display:none}
+  .rev-grid .rev{flex:0 0 80%;scroll-snap-align:start;min-height:240px}
+}
 </style>
 </head>
 <body>

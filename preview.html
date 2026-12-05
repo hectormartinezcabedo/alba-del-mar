@@ -934,6 +934,12 @@ a.ptag:hover{border-color:var(--secondary)}
 .pk-mq{grid-column:1/-1;margin:0 -5vw;padding:8px 0;font-size:17px;line-height:1.3;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
 .pk-mq span{margin:0 18px}.pk-mq span::after{margin-left:36px}
 .pk-mq-b{margin-bottom:0}
+/* reseñas en el móvil: una al lado de la otra, deslizando de lado */
+@media (max-width:900px){
+  .rev-grid{display:flex!important;gap:14px!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px 6px;scroll-padding:0 16px}
+  .rev-grid::-webkit-scrollbar{display:none}
+  .rev-grid .rev{flex:0 0 80%;scroll-snap-align:start;min-height:240px}
+}
 </style>
 </head>
 <body>
