@@ -352,7 +352,11 @@ footer .logo{align-items:flex-start;color:#fff;margin-bottom:14px}
   .s-res{grid-template-columns:1fr 1fr}.s-bar input{font-size:24px}
   .card .quick{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
+/* "reducir movimiento" del sistema: las animaciones de entrada son instantáneas, pero las que se repiten no se aceleran
+   (antes se repetían a toda velocidad y se veían rayadas); las franjas de texto y el punto de aviso siguen a su ritmo normal */
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01s!important}
+  .marquee div{animation-duration:34s!important;animation-iteration-count:infinite!important}
+  .pulse,.badge24 .pulse,.promise .pulse{animation-duration:2s!important;animation-iteration-count:infinite!important}}
 
 /* ---------- añadidos: migas, páginas, FAQ, reseñas, contacto, 404, CTA móvil, cookies ---------- */
 .bc{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
