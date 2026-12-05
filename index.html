@@ -627,7 +627,7 @@ body.over:not(.scrolled) header .logo .sig,header .logo .sig{color:var(--primary
   .cart-pill em{font-size:13px!important}
   .rh-copy2{top:calc(var(--bars-h) + 3%)}
 }
-@media (max-width:380px){.logo .sig{font-size:36px!important}.icons [data-go=favoritos]{display:none}}
+@media (max-width:380px){.logo .sig{font-size:36px!important}}
 
 .rh-copy1 h1 .wd{display:inline-block;white-space:nowrap}
 @media (max-width:900px){
@@ -750,8 +750,7 @@ body.in-hero .totop{opacity:0!important;pointer-events:none!important}
   header .hsearch button{grid-column:2;grid-row:1}
   header .logo{grid-column:3;grid-row:1;justify-self:center;min-width:0}
   header .logo .sig{font-size:31px!important;white-space:nowrap}
-  header .icons .acct{display:grid!important;grid-column:4;grid-row:1}
-  header .icons [data-go=favoritos]{display:none!important}
+  header .icons [data-go=favoritos]{display:grid!important;grid-column:4;grid-row:1;position:relative}
   header .cart-pill{grid-column:5;grid-row:1;border:0!important;padding:0!important;margin:0!important;width:44px!important;height:44px!important;border-radius:50%!important;display:grid!important;place-items:center;background:none!important}
   header .cart-pill:hover{background:none!important;color:inherit}
   header .icons button,header .hsearch button{width:44px;height:44px;display:grid;place-items:center}
@@ -945,6 +944,12 @@ a.ptag:hover{border-color:var(--secondary)}
 }
 /* 5 reseñas: en ordenador también en fila deslizable (se ven 3 y media) */
 @media (min-width:901px){.rev-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:18px}.rev-grid::-webkit-scrollbar{display:none}.rev-grid .rev{flex:0 0 calc((100% - 54px)/3.4);scroll-snap-align:start}}
+/* cabecera: el corazón (lista de deseos) sustituye al perfil; el perfil pasa al menú */
+header .icons .acct{display:none!important}
+.nav-icons{margin-top:22px;display:grid;gap:2px}
+.nav-icons a,.nav-icons button{display:flex;align-items:center;gap:16px;width:100%;text-align:left;font-size:17px;padding:12px 0;color:var(--primary);transition:color .25s,padding .3s var(--ease)}
+.nav-icons a:hover,.nav-icons button:hover{color:var(--secondary);padding-left:6px}
+.nav-icons svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
 </style>
 </head>
 <body>
@@ -1007,10 +1012,14 @@ a.ptag:hover{border-color:var(--secondary)}
       <a href="#novedades" style="--n:0">Novedades <small>VERANO 2026</small></a>
       <a href="#tienda" style="--n:1">Colección <small>38 MODELOS</small></a>
       <a href="#bailarinas" style="--n:2" class="sub">Bailarinas</a><a href="#salones" style="--n:2" class="sub">Salones</a><a href="#destalonados" style="--n:3" class="sub">Destalonados</a><a href="#mocasines" style="--n:3" class="sub">Mocasines</a><a href="#zapatillas" style="--n:3" class="sub">Zapatillas</a>
-      <a href="#favoritos" style="--n:4">Lista de deseos</a>
       <a href="#nosotros" style="--n:5">Nosotros</a>
       <a href="#contacto" style="--n:6">Contacto <small>RESPUESTA EN 24 H</small></a>
     </nav>
+    <div class="nav-icons">
+      <button data-open="cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Cesta</button>
+      <a href="#favoritos" data-close><svg viewBox="0 0 24 24"><path d="M12 20S4 14.5 4 9a4.2 4.2 0 0 1 8-1.8A4.2 4.2 0 0 1 20 9c0 5.5-8 11-8 11Z"/></svg>Lista de deseos</a>
+      <button data-toast="Área de cliente: disponible al conectar la tienda"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.2-2.3 3.200-3.500 5.500-3.500s4.300 1.200 5.500 3.500"/></svg>Mi cuenta</button>
+    </div>
     <div class="nav-sub"><span>Atención al cliente · 900 000 000</span><span>hola@albadelmar.example</span><span>Lun–Vie, 9:00–19:00</span></div>
   </div>
 </aside>
